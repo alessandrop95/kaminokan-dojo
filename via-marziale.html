@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Via Marziale: ZanShinDo e Karate Do — Kami No Kan Dojo</title>
 <meta name="description" content="ZanShinDo, Karate Do per bambini, ragazzi e adulti, Karate Agonistico e le sette virtù del Bushido al Kami No Kan Dojo.">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#f4f1e9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Kami No Kan Dojo">
@@ -17,9 +17,9 @@
 <link rel="canonical" href="https://www.kaminokandojo.it/via-marziale.html">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="preload" href="assets/fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yuji-syuku-kanji.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
 </head>
@@ -28,11 +28,10 @@
 <div class="knk is-motion">
 
   <div class="progress" aria-hidden="true"></div>
-
   <header class="nav">
     <div class="nav__in">
       <a class="brand" href="./" aria-label="Kami No Kan Dojo, torna alla home">
-        <img src="assets/img/logo.webp" alt="" width="52" height="52">
+        <img src="assets/img/logo-sumi.webp" alt="" width="176" height="176">
         <span>Kami No Kan</span>
       </a>
       <nav class="nav__links" aria-label="Principale">
@@ -49,165 +48,188 @@
     </div>
   </header>
   <div class="menu" id="menu">
-    <a href="./" class="i0"><small>01</small>Home</a>
-    <a href="il-dojo.html" class="i1"><small>02</small>Il Dojo</a>
-    <a href="via-marziale.html" class="i2"><small>03</small>Via Marziale</a>
-    <a href="taiko.html" class="i3"><small>04</small>Taiko</a>
-    <a href="discipline-olistiche.html" class="i4"><small>05</small>Discipline Olistiche</a>
-    <a href="eventi.html" class="i5"><small>06</small>Eventi</a>
-    <a href="galleria.html" class="i6"><small>07</small>Galleria</a>
-    <a href="contatti.html" class="i7"><small>08</small>Contatti</a>
+    <div class="menu__porta menu__porta--l"></div>
+    <div class="menu__porta menu__porta--r"></div>
+    <nav class="menu__in" aria-label="Menu">
+      <a href="./" class="i1"><span class="ja" lang="ja" aria-hidden="true">神館</span><b>Home</b></a>
+      <a href="il-dojo.html" class="i2"><span class="ja" lang="ja" aria-hidden="true">道場</span><b>Il Dojo</b></a>
+      <a href="via-marziale.html" class="i3" aria-current="page"><span class="ja" lang="ja" aria-hidden="true">武道</span><b>Via Marziale</b></a>
+      <a href="taiko.html" class="i4"><span class="ja" lang="ja" aria-hidden="true">太鼓</span><b>Taiko</b></a>
+      <a href="discipline-olistiche.html" class="i5"><span class="ja" lang="ja" aria-hidden="true">和</span><b>Discipline Olistiche</b></a>
+      <a href="eventi.html" class="i6"><span class="ja" lang="ja" aria-hidden="true">祭</span><b>Eventi</b></a>
+      <a href="galleria.html" class="i7"><span class="ja" lang="ja" aria-hidden="true">写真</span><b>Galleria</b></a>
+      <a href="contatti.html" class="i8"><span class="ja" lang="ja" aria-hidden="true">連絡</span><b>Contatti</b></a>
+    </nav>
   </div>
 
   <main id="contenuto">
 
     <section class="phero onload">
-      <div class="phero__media"><img data-px="-0.2" src="assets/img/karate-kata.webp" alt="" width="1800" height="1200" fetchpriority="high"></div>
-      <span class="phero__kanji" lang="ja" aria-hidden="true">武道</span>
-      <div class="wrap">
-        <p class="crumb fadeup"><a href="./">Home</a><span>/ Via Marziale</span></p>
-        <h1 class="display phero__title"><span class="line"><span class="i1">La Via</span></span><span class="line"><span class="i2">Marziale</span></span></h1>
-        <svg class="brush enso" viewBox="0 0 240 24" aria-hidden="true"><ellipse class="enso__blot" cx="7" cy="12" rx="6" ry="5"/><path class="enso__b" pathLength="1" d="M5.07 7.71Q88.33 5.7 171.6 7.5" stroke-width="1.11" opacity="0.8"/><path class="enso__b" pathLength="1" d="M4.42 8.38Q95.91 6.55 187.4 7.67" stroke-width="1.96" opacity="0.58"/><path class="enso__b" pathLength="1" d="M4.11 10.26Q104.75 8.41 205.39 9.67" stroke-width="2.74" opacity="0.96"/><path class="enso__b" pathLength="1" d="M3.44 11.02Q111.88 8.38 220.33 10.83" stroke-width="3.04" opacity="0.55"/><path class="enso__b" pathLength="1" d="M5.23 12.36Q111.98 10.76 218.72 12.67" stroke-width="3.05" opacity="0.79"/><path class="enso__b" pathLength="1" d="M7.97 14.35Q109 11.91 210.03 15.25" stroke-width="2.5" opacity="0.6"/><path class="enso__b" pathLength="1" d="M5.5 15.29Q97.9 12.41 190.29 15.18" stroke-width="1.83" opacity="0.74"/><path class="enso__b" pathLength="1" d="M7.76 16.34Q90.13 13.06 172.51 15.99" stroke-width="1.13" opacity="0.81"/></svg>
-        <p class="lead phero__sub fadeup i4">ZanShinDo, Karate Do e Karate Agonistico.</p>
+      <div class="phero__foto">
+        <span class="taglio" aria-hidden="true"><i></i><i></i><b></b></span>
+        <img src="assets/img/shinka-samurai.webp" srcset="assets/img/shinka-samurai-800.webp 800w, assets/img/shinka-samurai.webp 1080w" sizes="(min-width:900px) 54vw, 100vw" alt="" width="1080" height="1679" decoding="async" style="--fuoco:50% 34%" fetchpriority="high">
+      </div>
+      <div class="phero__carta">
+        <div>
+          <p class="crumb su"><a href="./">Home</a><span>/ Via Marziale</span></p>
+          <h1 class="display">
+            <span class="line"><span class="i1">La Via</span></span>
+            <span class="line"><span class="i2">Marziale</span></span>
+          </h1>
+          <p class="lead su i4">ZanShinDo, Karate Do e Karate Agonistico.</p>
+        </div>
+        <span class="phero__ja ja fude" lang="ja" aria-hidden="true"><span class="i1">武</span><span class="i2">道</span></span>
       </div>
     </section>
 
+    <!-- Zan Shin Do -->
     <section class="sec">
-      <div class="wrap split">
-        <div class="stack">
-          <p class="chap" data-rv="up"><span class="ja" lang="ja">残心道</span><span class="eyebrow">La Via Marziale</span></p>
-          <h2 class="h2" data-rv="rise"><span class="line"><span>Zan Shin Do</span></span></h2>
-          <p class="lead" data-rv="up">Lo ZanShinDo è una Via graduale di autoconoscenza che passa attraverso il coraggio.</p>
-          <p class="txt" data-rv="up">Ogni volta che superiamo un ostacolo ci scopriamo più capaci, più consapevoli, più operativi. Quello spazio occupato si chiama Zan Shin.</p>
-          <p class="txt" data-rv="up">ZanShinDo è, quindi, una Via graduale di riconoscimento della nostra vera natura, senza la quale non possiamo realizzare lo scopo della nostra vita: essere in armonia con noi stessi e il mondo.</p>
-          <div class="sig" data-rv="up"><span><b>M° Luciano Parisi</b>Zan Shin Do</span></div>
-        </div>
-        <figure class="ph ph--px r43 ph--corners" data-rv="img"><img data-px="0.05" src="assets/img/seiza.webp" alt="Allievi in seiza, in fila sul tatami" width="1521" height="721" loading="lazy" decoding="async"></figure>
-      </div>
       <div class="wrap">
+        <div class="coppia coppia--alto">
+          <div class="pila">
+            <p class="capo" data-rv="up"><span class="ja" lang="ja">残心道</span><span class="label">La Via Marziale</span></p>
+            <h2 class="h2" data-rv="rise"><span class="line"><span>Zan Shin Do</span></span></h2>
+            <p class="lead" data-rv="up">Lo ZanShinDo è una Via graduale di autoconoscenza che passa attraverso il coraggio.</p>
+          </div>
+          <div class="pila">
+            <p class="txt" data-rv="up">Ogni volta che superiamo un ostacolo ci scopriamo più capaci, più consapevoli, più operativi. Quello spazio occupato si chiama Zan Shin.</p>
+            <p class="txt" data-rv="up">ZanShinDo è, quindi, una Via graduale di riconoscimento della nostra vera natura, senza la quale non possiamo realizzare lo scopo della nostra vita: essere in armonia con noi stessi e il mondo.</p>
+            <p class="nome" data-rv="up"><b>M° Luciano Parisi</b>Zan Shin Do</p>
+          </div>
+        </div>
+        <figure class="ph r21 mt" data-rv="cut"><img src="assets/img/seiza.webp" srcset="assets/img/seiza-800.webp 800w, assets/img/seiza.webp 1521w" sizes="(min-width:900px) 90vw, 100vw" alt="Allievi in seiza, in fila sul tatami" width="1521" height="721" loading="lazy" decoding="async"></figure>
         <div class="trio mt">
-          <div data-rv="up">Coraggio di affrontare le difficoltà</div>
-          <div class="d1" data-rv="up">Coraggio di mettersi in discussione</div>
-          <div class="d2" data-rv="up">Coraggio di affrontare i propri limiti</div>
+          <div data-n="一" data-rv="up"><span>Coraggio di affrontare le difficoltà</span></div>
+          <div class="d1" data-n="二" data-rv="up"><span>Coraggio di mettersi in discussione</span></div>
+          <div class="d2" data-n="三" data-rv="up"><span>Coraggio di affrontare i propri limiti</span></div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--alt">
-      <div class="wrap split split--top">
-        <div class="collage">
-          <figure class="ph ph--px r34 ph--line" data-rv="img"><img data-px="0.06" src="assets/img/karate-kumite.webp" alt="Due karateka durante un combattimento dimostrativo" width="1066" height="1600" loading="lazy" decoding="async"></figure>
-          <figure class="ph ph--b r43 d1" data-rv="img"><img src="assets/img/cinture.webp" alt="Cinture nere in guardia, dettaglio" width="978" height="649" loading="lazy" decoding="async"></figure>
-        </div>
-        <div class="stack">
-          <p class="chap" data-rv="up"><span class="ja" lang="ja">空手道</span><span class="eyebrow">Filosofia di vita</span></p>
-          <h2 class="h2" data-rv="rise"><span class="line"><span>Karate Do</span></span></h2>
-          <blockquote class="bigquote bigquote--sm" data-rv="up">Il Karate è nato come arte marziale che insegna il combattimento e l'autodifesa, con il tempo il Karate si è trasformato in filosofia di vita, in impegno costante di ricerca del proprio equilibrio, in insegnamento a «combattere senza combattere», a diventare forti modellando il carattere, guadagnando consapevolezza e gusto nella vita, imparando la capacità di sorridere nelle avversità e di lavorare con determinazione e nel rispetto degli altri. Solo quando questo insegnamento verrà compreso appieno, l'allievo potrà essere veramente libero e realizzato.</blockquote>
-          <div class="sig" data-rv="up"><span><b>Sensei Gichin Funakoshi</b>Padre del Karate Do</span></div>
-        </div>
-      </div>
+    <!-- Karate Do -->
+    <section class="sec sec--2">
       <div class="wrap">
-        <div class="grid2 mt">
-          <article class="card" data-rv="up">
-            <img src="assets/img/bambini.webp" alt="Un istruttore sistema la cintura a un bambino" width="960" height="793" loading="lazy" decoding="async">
-            <span class="card__date">Karate Do</span>
-            <h3 class="card__t">Corsi per bambini e ragazzi</h3>
-            <p class="card__d">Per giorni e orari contattaci.</p>
+        <div class="coppia coppia--alto">
+          <div class="gruppo">
+            <figure class="ph ph--px r34" data-rv="cut"><img src="assets/img/karate-kumite.webp" alt="Due karateka durante un combattimento dimostrativo" width="1066" height="1600" loading="lazy" decoding="async" data-px="0.06"></figure>
+            <figure class="ph r43 d2" data-rv="cut"><img src="assets/img/cinture.webp" alt="Cinture nere in guardia, dettaglio" width="978" height="649" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="pila">
+            <p class="capo" data-rv="up"><span class="ja" lang="ja">空手道</span><span class="label">Filosofia di vita</span></p>
+            <h2 class="h2" data-rv="rise"><span class="line"><span>Karate Do</span></span></h2>
+            <blockquote class="brano" data-rv="up">Il Karate è nato come arte marziale che insegna il combattimento e l'autodifesa, con il tempo il Karate si è trasformato in filosofia di vita, in impegno costante di ricerca del proprio equilibrio, in insegnamento a «combattere senza combattere», a diventare forti modellando il carattere, guadagnando consapevolezza e gusto nella vita, imparando la capacità di sorridere nelle avversità e di lavorare con determinazione e nel rispetto degli altri. Solo quando questo insegnamento verrà compreso appieno, l'allievo potrà essere veramente libero e realizzato.</blockquote>
+            <p class="nome" data-rv="up"><b>Sensei Gichin Funakoshi</b>Padre del Karate Do</p>
+          </div>
+        </div>
+        <div class="corsi mt">
+          <article class="corso">
+            <figure class="ph r32" data-rv="cut"><img src="assets/img/bambini.webp" alt="Un istruttore sistema la cintura a un bambino" width="960" height="793" loading="lazy" decoding="async"></figure>
+            <p class="label">Karate Do</p>
+            <h3 class="h3">Corsi per bambini e ragazzi</h3>
+            <p class="txt">Per giorni e orari contattaci.</p>
           </article>
-          <article class="card d1" data-rv="up">
-            <img src="assets/img/adulti.webp" alt="Foto di gruppo degli allievi adulti in karategi" width="960" height="499" loading="lazy" decoding="async">
-            <span class="card__date">Karate Do</span>
-            <h3 class="card__t">Corsi per adulti</h3>
-            <p class="card__d">Per giorni e orari contattaci.</p>
+          <article class="corso">
+            <figure class="ph r32 d1" data-rv="cut"><img src="assets/img/adulti.webp" alt="Foto di gruppo degli allievi adulti in karategi" width="960" height="499" loading="lazy" decoding="async"></figure>
+            <p class="label">Karate Do</p>
+            <h3 class="h3">Corsi per adulti</h3>
+            <p class="txt">Per giorni e orari contattaci.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap split split--rev">
-        <div class="stack">
-          <p class="eyebrow" data-rv="up">Kumite</p>
-          <h2 class="h2" data-rv="rise"><span class="line"><span>Karate Agonistico</span></span></h2>
-          <p class="lead" data-rv="up">Un'intensa e completa preparazione atletica e marziale per raggiungere i massimi livelli nelle competizioni di Kumite, il combattimento.</p>
-          <p class="txt" data-rv="up">La preparazione prevede allenamenti settimanali, nonché seminari mensili di approfondimento presso l'Hombu Dojo di Genova, durante i quali i nostri allievi si allenano insieme a karateka provenienti da altre scuole italiane.</p>
-          <a class="more" href="contatti.html" data-rv="up">Chiedi informazioni <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-        </div>
-        <div class="collage">
-          <figure class="ph r43 ph--corners" data-rv="img"><img src="assets/img/agonisti.webp" alt="Il gruppo degli agonisti nel Dojo" width="1500" height="1125" loading="lazy" decoding="async"></figure>
-          <figure class="ph ph--b r11 d1" data-rv="img"><img src="assets/img/bunkai.webp" alt="Una proiezione durante una dimostrazione di Karate" width="1500" height="1284" loading="lazy" decoding="async"></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec--alt">
+    <!-- Karate Agonistico -->
+    <section class="sec sumi">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="affianco">
+          <figure class="ph r43" data-rv="cut"><img src="assets/img/agonisti.webp" srcset="assets/img/agonisti-800.webp 800w, assets/img/agonisti.webp 1434w" sizes="(min-width:900px) 58vw, 100vw" alt="Il gruppo degli agonisti nel Dojo" width="1434" height="1064" loading="lazy" decoding="async"></figure>
+          <figure class="ph r34 d2" data-rv="cut"><img src="assets/img/bunkai.webp" srcset="assets/img/bunkai-800.webp 800w, assets/img/bunkai.webp 1500w" sizes="(min-width:900px) 30vw, 100vw" alt="Una proiezione durante una dimostrazione di Karate" width="1500" height="1284" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="coppia coppia--alto mt">
           <div>
-            <p class="eyebrow" data-rv="up">Bushidō</p>
+            <p class="label" data-rv="up">Kumite</p>
+            <h2 class="h2" data-rv="rise"><span class="line"><span>Karate Agonistico</span></span></h2>
+          </div>
+          <div class="pila">
+            <p class="lead" data-rv="up">Un'intensa e completa preparazione atletica e marziale per raggiungere i massimi livelli nelle competizioni di Kumite, il combattimento.</p>
+            <p class="txt" data-rv="up">La preparazione prevede allenamenti settimanali, nonché seminari mensili di approfondimento presso l'Hombu Dojo di Genova, durante i quali i nostri allievi si allenano insieme a karateka provenienti da altre scuole italiane.</p>
+            <a class="more" href="contatti.html" data-rv="up">Chiedi informazioni <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bushidō: le sette virtù -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">武士道</span>
+          <div>
+            <p class="label" data-rv="up">Bushidō</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>Le sette virtù</span></span></h2>
           </div>
           <p class="txt" data-rv="up">Il Bushido, la Via del guerriero, si fonda su sette concetti fondamentali.</p>
         </div>
-        <div class="tiles">
-          <article class="tile" data-rv="up">
-            <img src="assets/img/virtu-1.webp" alt="" width="356" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Onestà e Giustizia</span>
+        <div class="virtu">
+          <article data-rv="up">
+            <img src="assets/img/virtu-1-sumi.webp" alt="" width="356" height="529" loading="lazy" decoding="async">
+            <p class="label">Onestà e Giustizia</p>
             <h3 class="h3">Gi</h3>
             <p>Sii scrupolosamente onesto nei rapporti con gli altri, credi nella giustizia che proviene non dalle altre persone ma da te stesso.</p>
           </article>
-          <article class="tile d1" data-rv="up">
-            <img src="assets/img/virtu-2.webp" alt="" width="452" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Gentile Cortesia</span>
+          <article class="d1" data-rv="up">
+            <img src="assets/img/virtu-2-sumi.webp" alt="" width="452" height="529" loading="lazy" decoding="async">
+            <p class="label">Gentile Cortesia</p>
             <h3 class="h3">Rei</h3>
             <p>Comportarsi con rispetto anche verso i nemici: il miglior combattimento è quello evitato.</p>
           </article>
-          <article class="tile d2" data-rv="up">
-            <img src="assets/img/virtu-3.webp" alt="" width="352" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Eroico Coraggio</span>
+          <article class="d2" data-rv="up">
+            <img src="assets/img/virtu-3-sumi.webp" alt="" width="352" height="529" loading="lazy" decoding="async">
+            <p class="label">Eroico Coraggio</p>
             <h3 class="h3">Yu</h3>
             <p>Superare la paura e vivere pienamente, con un coraggio non cieco ma intelligente e forte.</p>
           </article>
-          <article class="tile d3" data-rv="up">
-            <img src="assets/img/virtu-4.webp" alt="" width="400" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Onore</span>
+          <article class="d3" data-rv="up">
+            <img src="assets/img/virtu-4-sumi.webp" alt="" width="400" height="529" loading="lazy" decoding="async">
+            <p class="label">Onore</p>
             <h3 class="h3">Meiyo</h3>
             <p>Vi è un solo giudice dell'onore del Samurai: lui stesso.</p>
           </article>
-          <article class="tile" data-rv="up">
-            <img src="assets/img/virtu-5.webp" alt="" width="436" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Compassione</span>
+          <article data-rv="up">
+            <img src="assets/img/virtu-5-sumi.webp" alt="" width="436" height="529" loading="lazy" decoding="async">
+            <p class="label">Compassione</p>
             <h3 class="h3">Jin</h3>
             <p>Utilizzare la propria forza per il bene comune.</p>
           </article>
-          <article class="tile d1" data-rv="up">
-            <img src="assets/img/virtu-6.webp" alt="" width="404" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Completa Sincerità</span>
+          <article class="d1" data-rv="up">
+            <img src="assets/img/virtu-6-sumi.webp" alt="" width="404" height="529" loading="lazy" decoding="async">
+            <p class="label">Completa Sincerità</p>
             <h3 class="h3">Makoto</h3>
             <p>Parlare e agire sono la medesima cosa.</p>
           </article>
-          <article class="tile d2" data-rv="up">
-            <img src="assets/img/virtu-7.webp" alt="" width="318" height="529" loading="lazy" decoding="async">
-            <span class="tile__s">Dovere e Lealtà</span>
+          <article class="d2" data-rv="up">
+            <img src="assets/img/virtu-7-sumi.webp" alt="" width="318" height="529" loading="lazy" decoding="async">
+            <p class="label">Dovere e Lealtà</p>
             <h3 class="h3">Chugi</h3>
             <p>Assumere piena responsabilità e rimanere fieramente fedele a coloro di cui si è responsabili.</p>
           </article>
-          <div class="tile tile--ja d3" data-rv="up">
+          <div class="virtu__via d3" data-rv="up">
             <span class="ja" lang="ja">武士道</span>
-            <span class="tile__s">La Via del guerriero</span>
+            <p class="label">La Via del guerriero</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="cta">
-      <div class="cta__bg"><img data-px="-0.1" src="assets/img/kanku-dai.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async"></div>
-      <div class="wrap cta__in">
-        <p class="eyebrow eyebrow--c" data-rv="up">Contatti</p>
+    <section class="invito">
+      <div class="invito__ph"><img src="assets/img/kanku-dai.webp" srcset="assets/img/kanku-dai-800.webp 800w, assets/img/kanku-dai.webp 1600w" sizes="(min-width:900px) 50vw, 100vw" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-px="0.07"></div>
+      <div class="invito__in">
+        <span class="invito__ja" lang="ja" aria-hidden="true" data-rv="fude">入門</span>
+        <p class="label" data-rv="up">Contatti</p>
         <h2 class="display" data-rv="rise"><span class="line"><span>Inizia a praticare</span></span></h2>
         <p class="lead" data-rv="up">Corsi di Karate per bambini, ragazzi e adulti.</p>
-        <div class="cta__row d1" data-rv="up">
-          <a class="btn btn--solid" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+        <div class="invito__az d1" data-rv="up">
+          <a class="btn btn--carta" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           <a class="more" href="tel:+393208792923">320 879 2923</a>
         </div>
       </div>
@@ -215,15 +237,15 @@
 
   </main>
 
-  <footer class="foot">
+  <footer class="foot sumi">
     <div class="wrap">
       <div class="foot__grid">
         <div class="foot__brand">
-          <img src="assets/img/logo.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="96" height="96" loading="lazy" decoding="async">
-          <p class="small">Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
+          <img src="assets/img/logo-oro.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="360" height="360" loading="lazy" decoding="async">
+          <p>Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
         </div>
         <div>
-          <h3>La Scuola</h3>
+          <h2>La Scuola</h2>
           <ul>
             <li><a href="./">Home</a></li>
             <li><a href="il-dojo.html">Il Dojo</a></li>
@@ -233,7 +255,7 @@
           </ul>
         </div>
         <div>
-          <h3>Le Vie</h3>
+          <h2>Le Vie</h2>
           <ul>
             <li><a href="via-marziale.html">Via Marziale</a></li>
             <li><a href="taiko.html">Taiko Do</a></li>
@@ -241,7 +263,7 @@
           </ul>
         </div>
         <div>
-          <h3>Dove siamo</h3>
+          <h2>Dove siamo</h2>
           <ul>
             <li>Via Cicalesi 242<br>84014 Nocera Inferiore (Salerno)</li>
             <li><a href="tel:+393208792923">320 879 2923</a></li>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Il Dojo — Kami No Kan Dojo</title>
 <meta name="description" content="La Scuola, gli spazi, il Direttore tecnico M° Massimiliano Mercede e lo staff del Kami No Kan Dojo di Nocera Inferiore.">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#f4f1e9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Kami No Kan Dojo">
@@ -17,9 +17,9 @@
 <link rel="canonical" href="https://www.kaminokandojo.it/il-dojo.html">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="preload" href="assets/fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yuji-syuku-kanji.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
 </head>
@@ -28,11 +28,10 @@
 <div class="knk is-motion">
 
   <div class="progress" aria-hidden="true"></div>
-
   <header class="nav">
     <div class="nav__in">
       <a class="brand" href="./" aria-label="Kami No Kan Dojo, torna alla home">
-        <img src="assets/img/logo.webp" alt="" width="52" height="52">
+        <img src="assets/img/logo-sumi.webp" alt="" width="176" height="176">
         <span>Kami No Kan</span>
       </a>
       <nav class="nav__links" aria-label="Principale">
@@ -49,73 +48,97 @@
     </div>
   </header>
   <div class="menu" id="menu">
-    <a href="./" class="i0"><small>01</small>Home</a>
-    <a href="il-dojo.html" class="i1"><small>02</small>Il Dojo</a>
-    <a href="via-marziale.html" class="i2"><small>03</small>Via Marziale</a>
-    <a href="taiko.html" class="i3"><small>04</small>Taiko</a>
-    <a href="discipline-olistiche.html" class="i4"><small>05</small>Discipline Olistiche</a>
-    <a href="eventi.html" class="i5"><small>06</small>Eventi</a>
-    <a href="galleria.html" class="i6"><small>07</small>Galleria</a>
-    <a href="contatti.html" class="i7"><small>08</small>Contatti</a>
+    <div class="menu__porta menu__porta--l"></div>
+    <div class="menu__porta menu__porta--r"></div>
+    <nav class="menu__in" aria-label="Menu">
+      <a href="./" class="i1"><span class="ja" lang="ja" aria-hidden="true">神館</span><b>Home</b></a>
+      <a href="il-dojo.html" class="i2" aria-current="page"><span class="ja" lang="ja" aria-hidden="true">道場</span><b>Il Dojo</b></a>
+      <a href="via-marziale.html" class="i3"><span class="ja" lang="ja" aria-hidden="true">武道</span><b>Via Marziale</b></a>
+      <a href="taiko.html" class="i4"><span class="ja" lang="ja" aria-hidden="true">太鼓</span><b>Taiko</b></a>
+      <a href="discipline-olistiche.html" class="i5"><span class="ja" lang="ja" aria-hidden="true">和</span><b>Discipline Olistiche</b></a>
+      <a href="eventi.html" class="i6"><span class="ja" lang="ja" aria-hidden="true">祭</span><b>Eventi</b></a>
+      <a href="galleria.html" class="i7"><span class="ja" lang="ja" aria-hidden="true">写真</span><b>Galleria</b></a>
+      <a href="contatti.html" class="i8"><span class="ja" lang="ja" aria-hidden="true">連絡</span><b>Contatti</b></a>
+    </nav>
   </div>
 
   <main id="contenuto">
 
     <section class="phero onload">
-      <div class="phero__media"><img data-px="-0.2" src="assets/img/dojo-kamiza-sera.webp" alt="" width="1964" height="1308" fetchpriority="high"></div>
-      <span class="phero__kanji" lang="ja" aria-hidden="true">道場</span>
-      <div class="wrap">
-        <p class="crumb fadeup"><a href="./">Home</a><span>/ Il Dojo</span></p>
-        <h1 class="display phero__title"><span class="line"><span class="i1">Il Dojo</span></span></h1>
-        <svg class="brush enso" viewBox="0 0 240 24" aria-hidden="true"><ellipse class="enso__blot" cx="7" cy="12" rx="6" ry="5"/><path class="enso__b" pathLength="1" d="M5 7.05Q85.88 3.63 166.75 7.22" stroke-width="1.2" opacity="0.74"/><path class="enso__b" pathLength="1" d="M5.68 8.73Q98.63 6.08 191.57 9.09" stroke-width="1.73" opacity="0.96"/><path class="enso__b" pathLength="1" d="M5.81 9.68Q108.79 7.59 211.78 10.35" stroke-width="2.42" opacity="0.88"/><path class="enso__b" pathLength="1" d="M5.82 11.42Q114.4 9.37 222.97 10.51" stroke-width="3.58" opacity="0.71"/><path class="enso__b" pathLength="1" d="M5.34 12.6Q115.8 9.15 226.26 13.16" stroke-width="3.16" opacity="0.55"/><path class="enso__b" pathLength="1" d="M4.57 14.06Q104.05 12.51 203.53 13.65" stroke-width="2.33" opacity="0.71"/><path class="enso__b" pathLength="1" d="M7.32 15.31Q103.89 11.83 200.46 15.35" stroke-width="1.82" opacity="0.59"/><path class="enso__b" pathLength="1" d="M7.76 16.48Q88.67 13.7 169.58 15.85" stroke-width="1.27" opacity="0.85"/></svg>
-        <p class="lead phero__sub fadeup i3">Un luogo di pratica della Via di conoscenza di Sé.</p>
+      <div class="phero__foto">
+        <span class="shoji" aria-hidden="true"><i></i><i></i></span><span class="luce" aria-hidden="true"></span>
+        <img src="assets/img/sala-prospettiva.webp" srcset="assets/img/sala-prospettiva-800.webp 800w, assets/img/sala-prospettiva.webp 1600w" sizes="(min-width:900px) 54vw, 100vw" alt="" width="1600" height="1677" decoding="async" fetchpriority="high">
+      </div>
+      <div class="phero__carta">
+        <div>
+          <p class="crumb su"><a href="./">Home</a><span>/ Il Dojo</span></p>
+          <h1 class="display">
+            <span class="line"><span class="i1">Il Dojo</span></span>
+          </h1>
+          <p class="lead su i2">Un luogo di pratica della Via di conoscenza di Sé.</p>
+        </div>
+        <span class="phero__ja ja fude" lang="ja" aria-hidden="true"><span class="i1">道</span><span class="i2">場</span></span>
       </div>
     </section>
 
+    <!-- La scuola, con le parole del Dojo -->
     <section class="sec">
-      <div class="wrap stack stack--lg">
-        <p class="eyebrow eyebrow--c" data-rv="up">Il Kami No Kan</p>
-        <div class="verse">
+      <div class="wrap verso">
+        <div class="verso__ph"><figure class="ph r45" data-rv="shoji"><img src="assets/img/dojo-soglia.webp" srcset="assets/img/dojo-soglia-800.webp 800w, assets/img/dojo-soglia.webp 1080w" sizes="(min-width:900px) 32vw, 100vw" alt="La soglia in legno intagliato che introduce alla sala di pratica" width="1080" height="1613" loading="lazy" decoding="async"></figure></div>
+        <div class="verso__testo">
+          <p class="label" data-rv="up">Il Kami No Kan</p>
           <p data-rv="up">Il Kami No Kan è un autentico Dojo, un luogo di pratica della Via di conoscenza di Sé attraverso Arti e discipline Orientali volte ad uno sviluppo armonico dell'Uomo.</p>
-          <p class="dim" data-rv="up">Una scuola erede della storica tradizione marziale del nostro territorio, in cui si tramandano i più alti e nobili valori marziali: <span class="oro">lealtà e giustizia, disciplina e rispetto, determinazione e coraggio.</span></p>
+          <p class="piano" data-rv="up">Una scuola erede della storica tradizione marziale del nostro territorio, in cui si tramandano i più alti e nobili valori marziali: <em>lealtà e giustizia, disciplina e rispetto, determinazione e coraggio.</em></p>
           <p data-rv="up">Armonia e bellezza contraddistinguono il nostro Dojo, un luogo fuori dall'ordinario, in cui si ricerca l'essenza più vera e profonda delle Arti Marziali, non sempre rispettata dalla straordinaria diffusione di queste discipline in Occidente.</p>
-          <p class="dim" data-rv="up">Una scuola in cui l'Arte è vissuta come mezzo di massima espressione di Sé, di ricerca di bellezza e perfezione, di consapevolezza dell'unità con se stessi e gli altri.</p>
-        </div>
-        <div class="sig sig--c" data-rv="up">
-          <span class="hanko" lang="ja" aria-hidden="true">神</span>
-          <span><b>M° Massimiliano Mercede</b>Fondatore e Direttore Tecnico</span>
+          <p class="piano" data-rv="up">Una scuola in cui l'Arte è vissuta come mezzo di massima espressione di Sé, di ricerca di bellezza e perfezione, di consapevolezza dell'unità con se stessi e gli altri.</p>
+          <div class="firma" data-rv="up">
+            <span class="hanko" lang="ja" aria-hidden="true">神</span>
+            <span><b>M° Massimiliano Mercede</b>Fondatore e Direttore Tecnico</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--alt">
+    <!-- Gli spazi: le foto sono disposte come le stuoie di una stanza da sei tatami -->
+    <section class="sec sec--2">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">調和</span>
           <div>
-            <p class="eyebrow" data-rv="up">Gli spazi</p>
+            <p class="label" data-rv="up">Gli spazi</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>Armonia e bellezza</span></span></h2>
           </div>
           <p class="txt" data-rv="up">Il tatami e le capriate in legno, la soglia intagliata, il giardino di pietra, bambù e lanterne.</p>
         </div>
-        <div class="mosaic">
-          <figure class="ph r169 m8 ph--corners" data-rv="img"><img src="assets/img/dojo-sala.webp" alt="La sala di pratica: tatami e capriate in legno" width="2000" height="1350" loading="lazy" decoding="async"></figure>
-          <figure class="ph fill m4 d1" data-rv="img"><img src="assets/img/dojo-soglia.webp" alt="La soglia in legno intagliato che introduce alla sala di pratica" width="1080" height="1822" loading="lazy" decoding="async"></figure>
-          <figure class="ph fill m4" data-rv="img"><img src="assets/img/dojo-bonsai-taiko.webp" alt="Bonsai, calligrafia e grande tamburo" width="1125" height="2000" loading="lazy" decoding="async"></figure>
-          <figure class="ph r169 m8 ph--corners" data-rv="img"><img src="assets/img/dojo-kamiza.webp" alt="Il gong, la calligrafia e il grande tamburo con il mitsudomoe" width="2000" height="1314" loading="lazy" decoding="async"></figure>
-          <figure class="ph r32 m6" data-rv="img"><img src="assets/img/dojo-ingresso.webp" alt="L'ingresso del Dojo con la scala in legno e la vista sulla sala" width="2000" height="1289" loading="lazy" decoding="async"></figure>
-          <figure class="ph r32 m6" data-rv="img"><img src="assets/img/dojo-scala.webp" alt="La scala in legno con una statua tra le ombre delle foglie" width="2000" height="1433" loading="lazy" decoding="async"></figure>
-          <figure class="ph r34 m4" data-rv="img"><img src="assets/img/giardino-lanterna.webp" alt="Lanterna di pietra nel giardino, di notte" width="1126" height="2000" loading="lazy" decoding="async"></figure>
-          <figure class="ph r34 m4 d1" data-rv="img"><img src="assets/img/giardino-zen.webp" alt="Il giardino di pietra con la lanterna accesa" width="1408" height="2000" loading="lazy" decoding="async"></figure>
-          <figure class="ph r34 m4 d2" data-rv="img"><img src="assets/img/giardino-bambu.webp" alt="Bambù e lanterna accesa nel giardino" width="1080" height="1511" loading="lazy" decoding="async"></figure>
+        <div class="tatami">
+          <figure class="ph o t1" data-rv="cut"><img src="assets/img/dojo-sala.webp" srcset="assets/img/dojo-sala-800.webp 800w, assets/img/dojo-sala.webp 2000w" sizes="(min-width:900px) 48vw, 100vw" alt="La sala di pratica: tatami e capriate in legno" width="2000" height="1350" loading="lazy" decoding="async"></figure>
+          <figure class="ph o t2 d1" data-rv="cut"><img src="assets/img/dojo-kamiza.webp" srcset="assets/img/dojo-kamiza-800.webp 800w, assets/img/dojo-kamiza.webp 1900w" sizes="(min-width:900px) 48vw, 100vw" alt="Il gong, la calligrafia e il grande tamburo con il mitsudomoe" width="1900" height="1246" loading="lazy" decoding="async"></figure>
+          <figure class="ph v t3" data-rv="cut"><img src="assets/img/dojo-bonsai.webp" srcset="assets/img/dojo-bonsai-800.webp 800w, assets/img/dojo-bonsai.webp 1080w" sizes="(min-width:900px) 24vw, 50vw" alt="Un bonsai davanti alla calligrafia" width="1080" height="1599" loading="lazy" decoding="async"></figure>
+          <figure class="ph o t4 d1" data-rv="cut"><img src="assets/img/dojo-ingresso.webp" srcset="assets/img/dojo-ingresso-800.webp 800w, assets/img/dojo-ingresso.webp 1900w" sizes="(min-width:900px) 48vw, 100vw" alt="L&#x27;ingresso del Dojo con la scala in legno e la vista sulla sala" width="1900" height="1190" loading="lazy" decoding="async"></figure>
+          <figure class="ph o t5" data-rv="cut"><img src="assets/img/dojo-scala.webp" srcset="assets/img/dojo-scala-800.webp 800w, assets/img/dojo-scala.webp 1700w" sizes="(min-width:900px) 48vw, 100vw" alt="La scala in legno con una statua tra le ombre delle foglie" width="1700" height="1192" loading="lazy" decoding="async"></figure>
+          <figure class="ph v t6 d2" data-rv="cut"><img src="assets/img/nicchia.webp" srcset="assets/img/nicchia-800.webp 800w, assets/img/nicchia.webp 1300w" sizes="(min-width:900px) 24vw, 50vw" alt="La sala di lato: le capriate, la nicchia con la calligrafia e, sul fondo, il grande tamburo" width="1300" height="1629" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="tatami tatami--tre">
+          <figure class="ph v" data-rv="cut"><img src="assets/img/giardino-lanterna.webp" srcset="assets/img/giardino-lanterna-800.webp 800w, assets/img/giardino-lanterna.webp 1126w" sizes="(min-width:900px) 32vw, 50vw" alt="Lanterna di pietra nel giardino, di notte" width="1126" height="1985" loading="lazy" decoding="async"></figure>
+          <figure class="ph v d1" data-rv="cut"><img src="assets/img/giardino-zen.webp" srcset="assets/img/giardino-zen-800.webp 800w, assets/img/giardino-zen.webp 1300w" sizes="(min-width:900px) 32vw, 50vw" alt="Il giardino di pietra con la lanterna accesa" width="1300" height="1807" loading="lazy" decoding="async"></figure>
+          <figure class="ph v d2" data-rv="cut"><img src="assets/img/giardino-bambu.webp" srcset="assets/img/giardino-bambu-800.webp 800w, assets/img/giardino-bambu.webp 1080w" sizes="(min-width:900px) 32vw, 100vw" alt="Bambù e lanterna accesa nel giardino" width="1080" height="1473" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
 
+    <!-- Il Maestro: un rotolo appeso -->
     <section class="sec">
-      <div class="wrap split">
-        <figure class="ph ph--px r45 ph--line" data-rv="img"><img data-px="0.06" src="assets/img/maestro.webp" alt="Il M° Massimiliano Mercede in posizione di guardia" width="1477" height="1500" loading="lazy" decoding="async"><span class="hanko ph__seal" lang="ja" aria-hidden="true">神</span></figure>
-        <div class="stack">
-          <p class="eyebrow" data-rv="up">Direttore tecnico</p>
+      <div class="wrap coppia">
+        <div class="kake kake--foto" data-rv="roll">
+          <svg class="kake__filo" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 100 2 200 50" vector-effect="non-scaling-stroke"/></svg>
+          <div class="kake__testa" aria-hidden="true"></div>
+          <div class="kake__in">
+            <figure class="ph"><img src="assets/img/maestro.webp" srcset="assets/img/maestro-800.webp 800w, assets/img/maestro.webp 1477w" sizes="(min-width:900px) 36vw, 90vw" alt="Il M° Massimiliano Mercede in posizione di guardia" width="1477" height="1500" loading="lazy" decoding="async"><span class="hanko" lang="ja" aria-hidden="true">神</span></figure>
+          </div>
+          <div class="kake__asta" aria-hidden="true"></div>
+        </div>
+        <div class="pila">
+          <p class="label" data-rv="up">Direttore tecnico</p>
           <h2 class="h2" data-rv="rise"><span class="line"><span>M° Massimiliano</span></span><span class="line"><span class="i1">Mercede</span></span></h2>
           <p class="lead" data-rv="up">Fondatore e Direttore Tecnico del Kami No Kan Dojo.</p>
           <p class="txt" data-rv="up">Nel 2010, insieme a Giustino Caiazzo, ha dato vita ai Kodama Shinkyo, il primo gruppo di Taiko nel Sud Italia.</p>
@@ -123,57 +146,66 @@
       </div>
     </section>
 
-    <section class="sec sec--alt">
+    <!-- Lo staff: le targhette di legno appese alla parete del Dojo -->
+    <section class="sec sec--2">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">指導</span>
           <div>
-            <p class="eyebrow" data-rv="up">Staff</p>
+            <p class="label" data-rv="up">Staff</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>Chi insegna al Dojo</span></span></h2>
           </div>
+          
         </div>
-        <div class="grid4">
-          <article class="person" data-rv="up">
-            <div class="ph ph--empty r45"><b>AG</b></div>
-            <p class="person__role">Istruttrice Karate e Pilates Matwork</p>
-            <h3 class="h3">Angelina Grassi</h3>
-            <p class="txt">Nata a Nocera Inferiore nel 1981, conduce gli studi in ambito classico ed umanistico fino al conseguimento della Laurea Magistrale in discipline giuridiche. Sensibile sin da bambina all'Arte, allo sport ed alla musica, studia canto e danza e pratica diverse attività sportive.</p>
-            <p class="txt">Incontra le Arti marziali nel novembre del 2003 con il M° Mercede, conseguendo nel luglio 2013 il grado di cintura nera 1° Dan e nel 2015, con la Fesik, la qualifica federale di Allenatore di Karate Do Shotokan. Sulla strada delle Arti marziali incontra il Taiko Do, diventando presto membro del KyoShinDo.</p>
-            <p class="txt">Per approfondire lo studio del corretto uso del corpo si avvicina alla ginnastica posturale e al Pilates, conseguendo il titolo di Istruttore Pilates Matwork con l'ACSI.</p>
+        <div class="staff">
+          <article class="persona" data-rv="up">
+            <div class="nafuda"><h3>Angelina Grassi</h3></div>
+            <div class="persona__in">
+              <p class="label">Istruttrice Karate e Pilates Matwork</p>
+              <p class="txt">Nata a Nocera Inferiore nel 1981, conduce gli studi in ambito classico ed umanistico fino al conseguimento della Laurea Magistrale in discipline giuridiche. Sensibile sin da bambina all'Arte, allo sport ed alla musica, studia canto e danza e pratica diverse attività sportive.</p>
+              <p class="txt">Incontra le Arti marziali nel novembre del 2003 con il M° Mercede, conseguendo nel luglio 2013 il grado di cintura nera 1° Dan e nel 2015, con la Fesik, la qualifica federale di Allenatore di Karate Do Shotokan. Sulla strada delle Arti marziali incontra il Taiko Do, diventando presto membro del KyoShinDo.</p>
+              <p class="txt">Per approfondire lo studio del corretto uso del corpo si avvicina alla ginnastica posturale e al Pilates, conseguendo il titolo di Istruttore Pilates Matwork con l'ACSI.</p>
+            </div>
           </article>
-          <article class="person d1" data-rv="up">
-            <div class="ph ph--empty r45"><b>AP</b></div>
-            <p class="person__role">Allenatore Karate · Ragazzi dai 15 anni</p>
-            <h3 class="h3">Alessandro Petrosino</h3>
-            <p class="txt">Allievo del M° Massimiliano Mercede, pratica il Karate dal 2002, anno in cui ha iniziato all’età di 7 anni, proseguendo il proprio percorso senza interruzioni fino ad oggi.</p>
-            <p class="txt">Attualmente Cintura Nera II Dan, ha conseguito il grado di I Dan nel 2018 e il II Dan nel 2024. Nel 2019 ha ottenuto il titolo di Allenatore FESIK, a cui ha affiancato nel 2020 la certificazione in Functional Training, ampliando così le proprie competenze anche nell’ambito della preparazione atletica.</p>
-            <p class="txt">Dal 2019 è attivo come Allenatore presso il Kami No Kan Dojo, dove attualmente è responsabile di un corso rivolto a ragazzi dai 15 anni in su, curandone sia la preparazione tecnica che quella fisica, con particolare attenzione alla crescita personale e sportiva degli allievi.</p>
+          <article class="persona d1" data-rv="up">
+            <div class="nafuda"><h3>Alessandro Petrosino</h3></div>
+            <div class="persona__in">
+              <p class="label">Allenatore Karate · Ragazzi dai 15 anni</p>
+              <p class="txt">Allievo del M° Massimiliano Mercede, pratica il Karate dal 2002, anno in cui ha iniziato all’età di 7 anni, proseguendo il proprio percorso senza interruzioni fino ad oggi.</p>
+              <p class="txt">Attualmente Cintura Nera II Dan, ha conseguito il grado di I Dan nel 2018 e il II Dan nel 2024. Nel 2019 ha ottenuto il titolo di Allenatore FESIK, a cui ha affiancato nel 2020 la certificazione in Functional Training, ampliando così le proprie competenze anche nell’ambito della preparazione atletica.</p>
+              <p class="txt">Dal 2019 è attivo come Allenatore presso il Kami No Kan Dojo, dove attualmente è responsabile di un corso rivolto a ragazzi dai 15 anni in su, curandone sia la preparazione tecnica che quella fisica, con particolare attenzione alla crescita personale e sportiva degli allievi.</p>
+            </div>
           </article>
-          <article class="person d2" data-rv="up">
-            <figure class="ph r45"><img src="assets/img/giustino.webp" alt="Giustino Caiazzo suona il Taiko" width="719" height="720" loading="lazy" decoding="async"></figure>
-            <p class="person__role">Responsabile Taiko</p>
-            <h3 class="h3">Giustino Caiazzo</h3>
-            <p class="txt">Laureato in Scienze Politiche. La sua formazione artistica nel Taiko è iniziata nel 2004 e tuttora continua sotto la guida di rinomati sensei giapponesi ed europei: Kurumaya Masaaki, Joji Hirota, Liz Walters (Tamashii Daiko), Gushiken Tsukasa (Ryujin Densetsu), Koji Nakamura (Shumei Daiko), Marco Lienhard (Taikoza), Kumiko Suzuki.</p>
-            <p class="txt">Membro del primo gruppo italiano di percussioni Taiko, il Kyo Shin Do, con il quale si è esibito in numerosi concerti in Italia ed all'estero. Nel 2010, insieme al M° Massimiliano Mercede, ha collaborato alla nascita del primo gruppo di Taiko nel Sud Italia: i Kodama Shinkyo.</p>
+          <article class="persona" data-rv="up">
+            <div class="nafuda"><h3>Giustino Caiazzo</h3></div>
+            <div class="persona__in">
+              <p class="label">Responsabile Taiko</p>
+              <figure class="ph r11"><img src="assets/img/giustino.webp" alt="Giustino Caiazzo suona il Taiko" width="719" height="720" loading="lazy" decoding="async"></figure>
+              <p class="txt">Laureato in Scienze Politiche. La sua formazione artistica nel Taiko è iniziata nel 2004 e tuttora continua sotto la guida di rinomati sensei giapponesi ed europei: Kurumaya Masaaki, Joji Hirota, Liz Walters (Tamashii Daiko), Gushiken Tsukasa (Ryujin Densetsu), Koji Nakamura (Shumei Daiko), Marco Lienhard (Taikoza), Kumiko Suzuki.</p>
+              <p class="txt">Membro del primo gruppo italiano di percussioni Taiko, il Kyo Shin Do, con il quale si è esibito in numerosi concerti in Italia ed all'estero. Nel 2010, insieme al M° Massimiliano Mercede, ha collaborato alla nascita del primo gruppo di Taiko nel Sud Italia: i Kodama Shinkyo.</p>
+            </div>
           </article>
-          <article class="person d3" data-rv="up">
-            <div class="ph ph--empty r45"><b>SN</b></div>
-            <p class="person__role">Insegnante Yoga</p>
-            <h3 class="h3">Sandra Nasti</h3>
-            <p class="txt">Ingegnere chimico con un amore innato per l'Oriente, che la conduce da giovanissima verso lo studio delle Arti marziali giapponesi. Incontra presto il mondo dello Yoga e la pratica diventa la sua Via.</p>
-            <p class="txt">Studia presso la Federazione Italiana Yoga (FIY), affiliata alla UEY (Unione Europea di Yoga), conseguendo nel 2013 il Diploma quadriennale per insegnante di Yoga. Partecipa a numerosi stage di approfondimento in Italia e all'estero e nel 2015 incontra i maestri Marcello Muro e Lino Miele, grazie ai quali si avvicina alla pratica dell'Ashtanga Yoga.</p>
+          <article class="persona d1" data-rv="up">
+            <div class="nafuda"><h3>Sandra Nasti</h3></div>
+            <div class="persona__in">
+              <p class="label">Insegnante Yoga</p>
+              <p class="txt">Ingegnere chimico con un amore innato per l'Oriente, che la conduce da giovanissima verso lo studio delle Arti marziali giapponesi. Incontra presto il mondo dello Yoga e la pratica diventa la sua Via.</p>
+              <p class="txt">Studia presso la Federazione Italiana Yoga (FIY), affiliata alla UEY (Unione Europea di Yoga), conseguendo nel 2013 il Diploma quadriennale per insegnante di Yoga. Partecipa a numerosi stage di approfondimento in Italia e all'estero e nel 2015 incontra i maestri Marcello Muro e Lino Miele, grazie ai quali si avvicina alla pratica dell'Ashtanga Yoga.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="cta">
-      <div class="cta__bg"><img data-px="-0.1" src="assets/img/giardino-sentiero.webp" alt="" width="2000" height="1350" loading="lazy" decoding="async"></div>
-      <div class="wrap cta__in">
-        <p class="eyebrow eyebrow--c" data-rv="up">Contatti</p>
+    <section class="invito">
+      <div class="invito__ph"><img src="assets/img/giardino-sentiero.webp" srcset="assets/img/giardino-sentiero-800.webp 800w, assets/img/giardino-sentiero.webp 1900w" sizes="(min-width:900px) 50vw, 100vw" alt="" width="1900" height="1282" loading="lazy" decoding="async" data-px="0.07"></div>
+      <div class="invito__in">
+        <span class="invito__ja" lang="ja" aria-hidden="true" data-rv="fude">入門</span>
+        <p class="label" data-rv="up">Contatti</p>
         <h2 class="display" data-rv="rise"><span class="line"><span>Vieni a conoscerci</span></span></h2>
         <p class="lead" data-rv="up">Via Cicalesi 242, Nocera Inferiore (Salerno)</p>
-        <div class="cta__row d1" data-rv="up">
-          <a class="btn btn--solid" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+        <div class="invito__az d1" data-rv="up">
+          <a class="btn btn--carta" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           <a class="more" href="tel:+393208792923">320 879 2923</a>
         </div>
       </div>
@@ -181,15 +213,15 @@
 
   </main>
 
-  <footer class="foot">
+  <footer class="foot sumi">
     <div class="wrap">
       <div class="foot__grid">
         <div class="foot__brand">
-          <img src="assets/img/logo.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="96" height="96" loading="lazy" decoding="async">
-          <p class="small">Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
+          <img src="assets/img/logo-oro.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="360" height="360" loading="lazy" decoding="async">
+          <p>Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
         </div>
         <div>
-          <h3>La Scuola</h3>
+          <h2>La Scuola</h2>
           <ul>
             <li><a href="./">Home</a></li>
             <li><a href="il-dojo.html">Il Dojo</a></li>
@@ -199,7 +231,7 @@
           </ul>
         </div>
         <div>
-          <h3>Le Vie</h3>
+          <h2>Le Vie</h2>
           <ul>
             <li><a href="via-marziale.html">Via Marziale</a></li>
             <li><a href="taiko.html">Taiko Do</a></li>
@@ -207,7 +239,7 @@
           </ul>
         </div>
         <div>
-          <h3>Dove siamo</h3>
+          <h2>Dove siamo</h2>
           <ul>
             <li>Via Cicalesi 242<br>84014 Nocera Inferiore (Salerno)</li>
             <li><a href="tel:+393208792923">320 879 2923</a></li>

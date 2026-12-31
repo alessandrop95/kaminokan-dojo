@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eventi — Kami No Kan Dojo</title>
 <meta name="description" content="Spettacoli di Taiko, Matsuri e seminari del Kami No Kan Dojo: da SHINKA, i 20 anni della Scuola, agli eventi passati.">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#f4f1e9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Kami No Kan Dojo">
@@ -17,9 +17,9 @@
 <link rel="canonical" href="https://www.kaminokandojo.it/eventi.html">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="preload" href="assets/fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yuji-syuku-kanji.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
 </head>
@@ -28,11 +28,10 @@
 <div class="knk is-motion">
 
   <div class="progress" aria-hidden="true"></div>
-
   <header class="nav">
     <div class="nav__in">
       <a class="brand" href="./" aria-label="Kami No Kan Dojo, torna alla home">
-        <img src="assets/img/logo.webp" alt="" width="52" height="52">
+        <img src="assets/img/logo-sumi.webp" alt="" width="176" height="176">
         <span>Kami No Kan</span>
       </a>
       <nav class="nav__links" aria-label="Principale">
@@ -49,182 +48,197 @@
     </div>
   </header>
   <div class="menu" id="menu">
-    <a href="./" class="i0"><small>01</small>Home</a>
-    <a href="il-dojo.html" class="i1"><small>02</small>Il Dojo</a>
-    <a href="via-marziale.html" class="i2"><small>03</small>Via Marziale</a>
-    <a href="taiko.html" class="i3"><small>04</small>Taiko</a>
-    <a href="discipline-olistiche.html" class="i4"><small>05</small>Discipline Olistiche</a>
-    <a href="eventi.html" class="i5"><small>06</small>Eventi</a>
-    <a href="galleria.html" class="i6"><small>07</small>Galleria</a>
-    <a href="contatti.html" class="i7"><small>08</small>Contatti</a>
+    <div class="menu__porta menu__porta--l"></div>
+    <div class="menu__porta menu__porta--r"></div>
+    <nav class="menu__in" aria-label="Menu">
+      <a href="./" class="i1"><span class="ja" lang="ja" aria-hidden="true">神館</span><b>Home</b></a>
+      <a href="il-dojo.html" class="i2"><span class="ja" lang="ja" aria-hidden="true">道場</span><b>Il Dojo</b></a>
+      <a href="via-marziale.html" class="i3"><span class="ja" lang="ja" aria-hidden="true">武道</span><b>Via Marziale</b></a>
+      <a href="taiko.html" class="i4"><span class="ja" lang="ja" aria-hidden="true">太鼓</span><b>Taiko</b></a>
+      <a href="discipline-olistiche.html" class="i5"><span class="ja" lang="ja" aria-hidden="true">和</span><b>Discipline Olistiche</b></a>
+      <a href="eventi.html" class="i6" aria-current="page"><span class="ja" lang="ja" aria-hidden="true">祭</span><b>Eventi</b></a>
+      <a href="galleria.html" class="i7"><span class="ja" lang="ja" aria-hidden="true">写真</span><b>Galleria</b></a>
+      <a href="contatti.html" class="i8"><span class="ja" lang="ja" aria-hidden="true">連絡</span><b>Contatti</b></a>
+    </nav>
   </div>
 
   <main id="contenuto">
 
-    <section class="phero onload">
-      <div class="phero__media"><img data-px="-0.2" src="assets/img/shinka-platea.webp" alt="" width="2000" height="1064" fetchpriority="high"></div>
-      <span class="phero__kanji" lang="ja" aria-hidden="true">祭</span>
-      <div class="wrap">
-        <p class="crumb fadeup"><a href="./">Home</a><span>/ Eventi</span></p>
-        <h1 class="display phero__title"><span class="line"><span class="i1">Eventi</span></span></h1>
-        <svg class="brush enso" viewBox="0 0 240 24" aria-hidden="true"><ellipse class="enso__blot" cx="7" cy="12" rx="6" ry="5"/><path class="enso__b" pathLength="1" d="M6.56 7.78Q88.95 5.8 171.35 8.55" stroke-width="0.9" opacity="0.84"/><path class="enso__b" pathLength="1" d="M3.08 8.95Q96.46 5.45 189.84 9.2" stroke-width="1.91" opacity="0.69"/><path class="enso__b" pathLength="1" d="M5.68 10.09Q106.96 7.12 208.24 10" stroke-width="2.38" opacity="0.84"/><path class="enso__b" pathLength="1" d="M5.52 11.23Q114.86 8.44 224.21 12.11" stroke-width="3.48" opacity="0.87"/><path class="enso__b" pathLength="1" d="M5.69 13.07Q116.81 9.58 227.92 12.95" stroke-width="3.1" opacity="0.85"/><path class="enso__b" pathLength="1" d="M3.77 14.41Q104.07 12.4 204.36 15.27" stroke-width="2.47" opacity="0.99"/><path class="enso__b" pathLength="1" d="M4.35 15.66Q96.78 12.64 189.22 16.49" stroke-width="2.1" opacity="0.62"/><path class="enso__b" pathLength="1" d="M4.4 16.93Q83.21 15.13 162.03 15.98" stroke-width="0.9" opacity="0.84"/></svg>
-        <p class="lead phero__sub fadeup i3">Spettacoli, Matsuri e seminari.</p>
+    <section class="phero phero--su onload">
+      <div class="phero__foto">
+        <span class="sipario" aria-hidden="true"><i style="--n:4"></i><i style="--n:3"></i><i style="--n:2"></i><i style="--n:1"></i><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></span>
+        <img src="assets/img/matsuri-eisa.webp" srcset="assets/img/matsuri-eisa-800.webp 800w, assets/img/matsuri-eisa.webp 1900w" sizes="(min-width:900px) 54vw, 100vw" alt="" width="1900" height="933" decoding="async" style="--fuoco:46% 50%" fetchpriority="high">
+      </div>
+      <div class="phero__carta">
+        <div>
+          <p class="crumb su"><a href="./">Home</a><span>/ Eventi</span></p>
+          <h1 class="display">
+            <span class="line"><span class="i1">Eventi</span></span>
+          </h1>
+          <p class="lead su i2">Spettacoli, Matsuri e seminari.</p>
+        </div>
+        <span class="phero__ja ja fude" lang="ja" aria-hidden="true"><span class="i1">祭</span></span>
       </div>
     </section>
 
-    <section class="sec sec--tight">
+    <!-- SHINKA -->
+    <section class="sec sumi">
       <div class="wrap">
-        <article class="card card--xl" data-rv="up">
-          <img src="assets/img/shinka-palco.webp" alt="" width="2000" height="1233" loading="lazy" decoding="async">
-          <span class="card__date">Dicembre 2025 · Ultimo evento</span>
-          <h2 class="card__t">SHINKA — I 20 anni della nostra Scuola</h2>
-          <p class="card__d">Spettacolo di Tamburi Giapponesi Taiko con gli artisti del Kyo Shin Do di Genova e gli allievi della scuola.</p>
-        </article>
-        <div class="mosaic" style="margin-top:16px">
-          <figure class="ph r32 m8 ph--corners" data-rv="img"><img src="assets/img/shinka-rosso.webp" alt="SHINKA: il palco in luce rossa davanti agli allievi schierati" width="2000" height="1251" loading="lazy" decoding="async"></figure>
-          <figure class="ph fill m4 d1" data-rv="img"><img src="assets/img/shinka-samurai.webp" alt="SHINKA: un samurai in armatura davanti al grande tamburo" width="1080" height="1679" loading="lazy" decoding="async"></figure>
+        <div class="shinka__t">
+          <p class="label" data-rv="up">Dicembre 2025 · Ultimo evento</p>
+          <h2 class="h2" data-rv="rise"><span class="line"><span>SHINKA — I 20 anni</span></span><span class="line"><span class="i1">della nostra Scuola</span></span></h2>
+          <p class="txt" data-rv="up">Spettacolo di Tamburi Giapponesi Taiko con gli artisti del Kyo Shin Do di Genova e gli allievi della scuola.</p>
+        </div>
+        <div class="shinka">
+          <figure class="ph r219" data-rv="cut"><img src="assets/img/shinka-palco.webp" srcset="assets/img/shinka-palco-800.webp 800w, assets/img/shinka-palco.webp 1900w" sizes="92vw" alt="SHINKA: i tamburi sul palco del ventennale" width="1900" height="1062" loading="lazy" decoding="async"></figure>
+          <figure class="ph r32" data-rv="cut"><img src="assets/img/shinka-rosso.webp" srcset="assets/img/shinka-rosso-800.webp 800w, assets/img/shinka-rosso.webp 1900w" sizes="(min-width:900px) 60vw, 100vw" alt="SHINKA: il palco in luce rossa davanti agli allievi schierati" width="1900" height="1132" loading="lazy" decoding="async"></figure>
+          <figure class="ph r45 d1" data-rv="cut"><img src="assets/img/shinka-samurai.webp" srcset="assets/img/shinka-samurai-800.webp 800w, assets/img/shinka-samurai.webp 1080w" sizes="(min-width:900px) 31vw, 100vw" alt="SHINKA: un samurai in armatura davanti al grande tamburo" width="1080" height="1679" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
 
+    <!-- Cronologia -->
     <section class="sec">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">年表</span>
           <div>
-            <p class="eyebrow" data-rv="up">Cronologia</p>
+            <p class="label" data-rv="up">Cronologia</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>Eventi passati</span></span></h2>
           </div>
+          
         </div>
-
-        <div class="year" data-rv="up">
-          <div class="year__n">2018</div>
-          <div>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Maggio 2018 · Teatro Diana, Nocera Inferiore</p>
-                <h3 class="ev__t">Shizen — L'Eco della Natura</h3>
-                <p class="ev__d">Concerto di Taiko, con la partecipazione degli AZUMA.</p>
-              </div>
-              <figure class="ph r32"><img src="assets/img/shizen-2.webp" alt="Flauto e grande tamburo sul palco di Shizen" width="1800" height="1200" loading="lazy" decoding="async"></figure>
-            </article>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Giugno 2018 · Düsseldorf</p>
-                <h3 class="ev__t">Taiko Kaiser Drums</h3>
-                <p class="ev__d">Concerto internazionale, con il Kyoshindo.</p>
-              </div>
-              <figure class="ph r32"><img src="assets/img/kaiser-drums.webp" alt="Foto di gruppo sul palco del concerto di Düsseldorf" width="1600" height="960" loading="lazy" decoding="async"></figure>
-            </article>
+        <div class="anni">
+          <div class="anno">
+            <div class="anno__n">2018</div>
+            <div>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Maggio 2018 · Teatro Diana, Nocera Inferiore</p>
+                  <h3 class="h3">Shizen&nbsp;— L'Eco della Natura</h3>
+                  <p class="txt">Concerto di Taiko, con la partecipazione degli AZUMA.</p>
+                </div>
+                <figure class="ph r53" data-rv="cut"><img src="assets/img/shizen-2.webp" srcset="assets/img/shizen-2-800.webp 800w, assets/img/shizen-2.webp 1800w" sizes="(min-width:900px) 30vw, 100vw" alt="Flauto e grande tamburo sul palco di Shizen" width="1800" height="1200" loading="lazy" decoding="async"></figure>
+              </article>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Giugno 2018 · Düsseldorf</p>
+                  <h3 class="h3">Taiko Kaiser Drums</h3>
+                  <p class="txt">Concerto internazionale, con il Kyoshindo.</p>
+                </div>
+                <figure class="ph r53" data-rv="cut"><img src="assets/img/kaiser-drums.webp" srcset="assets/img/kaiser-drums-800.webp 800w, assets/img/kaiser-drums.webp 1600w" sizes="(min-width:900px) 30vw, 100vw" alt="Foto di gruppo sul palco del concerto di Düsseldorf" width="1600" height="960" loading="lazy" decoding="async"></figure>
+              </article>
+            </div>
           </div>
-        </div>
-
-        <div class="year" data-rv="up">
-          <div class="year__n">2017</div>
-          <div>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Aprile 2017 · Complesso di Santa Sofia, Salerno</p>
-                <h3 class="ev__t">Inaugurazione VinArte</h3>
-              </div>
-              <figure class="ph r32"><img src="assets/img/vinarte-1.webp" alt="Il gruppo di Taiko durante l'esibizione a Salerno" width="1600" height="1066" loading="lazy" decoding="async"></figure>
-            </article>
+          <div class="anno">
+            <div class="anno__n">2017</div>
+            <div>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Aprile 2017 · Complesso di Santa Sofia, Salerno</p>
+                  <h3 class="h3">Inaugurazione VinArte</h3>
+                </div>
+                <figure class="ph r53" data-rv="cut"><img src="assets/img/vinarte-1.webp" srcset="assets/img/vinarte-1-800.webp 800w, assets/img/vinarte-1.webp 1600w" sizes="(min-width:900px) 30vw, 100vw" alt="Il gruppo di Taiko durante l&#x27;esibizione a Salerno" width="1600" height="1066" loading="lazy" decoding="async"></figure>
+              </article>
+            </div>
           </div>
-        </div>
-
-        <div class="year" data-rv="up">
-          <div class="year__n">2015</div>
-          <div>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Novembre 2015 · Teatro Diana, Nocera Inferiore</p>
-                <h3 class="ev__t">Taiko Do — Concerto di Tamburi Giapponesi</h3>
-                <p class="ev__d">Con il Kyoshindo.</p>
-              </div>
-              <figure class="ph r32"><img src="assets/img/taiko-gruppo.webp" alt="Il gruppo di Taiko in costume di scena" width="1800" height="1200" loading="lazy" decoding="async"></figure>
-            </article>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Febbraio 2015 · Teatro della Tosse, Genova</p>
-                <h3 class="ev__t">Concerto Kyoshindo — J. Hirota</h3>
-              </div>
-            </article>
+          <div class="anno">
+            <div class="anno__n">2015</div>
+            <div>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Novembre 2015 · Teatro Diana, Nocera Inferiore</p>
+                  <h3 class="h3">Taiko Do&nbsp;— Concerto di Tamburi Giapponesi</h3>
+                  <p class="txt">Con il Kyoshindo.</p>
+                </div>
+                <figure class="ph r53" data-rv="cut"><img src="assets/img/taiko-gruppo.webp" srcset="assets/img/taiko-gruppo-800.webp 800w, assets/img/taiko-gruppo.webp 1800w" sizes="(min-width:900px) 30vw, 100vw" alt="Il gruppo di Taiko in costume di scena" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:50% 0"></figure>
+              </article>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Febbraio 2015 · Teatro della Tosse, Genova</p>
+                  <h3 class="h3">Concerto Kyoshindo&nbsp;— J.&nbsp;Hirota</h3>
+                </div>
+              </article>
+            </div>
           </div>
-        </div>
-
-        <div class="year" data-rv="up">
-          <div class="year__n">2012</div>
-          <div>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Giugno 2012 · Auditorium S. Alfonso, Pagani</p>
-                <h3 class="ev__t">Satori — La Via del risveglio</h3>
-              </div>
-            </article>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Dicembre 2012 · Teatro Diana, Nocera Inferiore</p>
-                <h3 class="ev__t">Tutti insieme per Clorinda</h3>
-              </div>
-            </article>
+          <div class="anno">
+            <div class="anno__n">2012</div>
+            <div>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Giugno 2012 · Auditorium S. Alfonso, Pagani</p>
+                  <h3 class="h3">Satori&nbsp;— La Via del risveglio</h3>
+                </div>
+              </article>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Dicembre 2012 · Teatro Diana, Nocera Inferiore</p>
+                  <h3 class="h3">Tutti insieme per Clorinda</h3>
+                </div>
+              </article>
+            </div>
           </div>
-        </div>
-
-        <div class="year" data-rv="up">
-          <div class="year__n">2011</div>
-          <div>
-            <article class="ev">
-              <div>
-                <p class="ev__when">Giugno 2011 · Teatro Diana, Nocera Inferiore</p>
-                <h3 class="ev__t">Yooki Do</h3>
-              </div>
-            </article>
+          <div class="anno">
+            <div class="anno__n">2011</div>
+            <div>
+              <article class="fatto">
+                <div data-rv="up">
+                  <p class="label">Giugno 2011 · Teatro Diana, Nocera Inferiore</p>
+                  <h3 class="h3">Yooki Do</h3>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--alt">
+    <!-- Matsuri -->
+    <section class="sec sec--2">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">祭</span>
           <div>
-            <p class="eyebrow" data-rv="up">Matsuri</p>
+            <p class="label" data-rv="up">Matsuri</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>La festa tradizionale</span></span></h2>
           </div>
           <p class="txt" data-rv="up">Il Kami No Kan partecipa al Matsuri presso l'Hombu Dojo di Genova.</p>
         </div>
-        <div class="mosaic">
-          <figure class="ph r219" data-rv="img"><img src="assets/img/matsuri-eisa.webp" alt="Danza Eisa con i tamburi sotto le vele del Matsuri" width="1900" height="933" loading="lazy" decoding="async"></figure>
-          <figure class="ph r43 m4" data-rv="img"><img src="assets/img/matsuri-kimono.webp" alt="Kimono e ombrello tradizionale nel verde" width="1600" height="1066" loading="lazy" decoding="async"></figure>
-          <figure class="ph r43 m4 d1" data-rv="img"><img src="assets/img/karate-kata.webp" alt="Dimostrazione di Karate al Matsuri" width="1800" height="1200" loading="lazy" decoding="async"></figure>
-          <figure class="ph r43 m4 d2" data-rv="img"><img src="assets/img/matsuri-taiko.webp" alt="Taiko al Matsuri" width="1600" height="1074" loading="lazy" decoding="async"></figure>
+        <div class="matsuri">
+          <figure class="ph r219" data-rv="cut"><img src="assets/img/matsuri-eisa.webp" srcset="assets/img/matsuri-eisa-800.webp 800w, assets/img/matsuri-eisa.webp 1900w" sizes="92vw" alt="Danza Eisa con i tamburi sotto le vele del Matsuri" width="1900" height="933" loading="lazy" decoding="async"></figure>
+          <figure class="ph r43" data-rv="cut"><img src="assets/img/matsuri-kimono.webp" srcset="assets/img/matsuri-kimono-800.webp 800w, assets/img/matsuri-kimono.webp 1600w" sizes="(min-width:700px) 31vw, 100vw" alt="Kimono e ombrello tradizionale nel verde" width="1600" height="1066" loading="lazy" decoding="async"></figure>
+          <figure class="ph r43 d1" data-rv="cut"><img src="assets/img/karate-kata.webp" srcset="assets/img/karate-kata-800.webp 800w, assets/img/karate-kata.webp 1800w" sizes="(min-width:700px) 31vw, 100vw" alt="Dimostrazione di Karate al Matsuri" width="1800" height="1200" loading="lazy" decoding="async"></figure>
+          <figure class="ph r43 d2" data-rv="cut"><img src="assets/img/matsuri-taiko.webp" srcset="assets/img/matsuri-taiko-800.webp 800w, assets/img/matsuri-taiko.webp 1600w" sizes="(min-width:700px) 31vw, 100vw" alt="Taiko al Matsuri" width="1600" height="1074" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
 
+    <!-- Seminari -->
     <section class="sec">
-      <div class="wrap split split--top">
-        <div class="stack">
-          <p class="eyebrow" data-rv="up">Seminari</p>
+      <div class="wrap coppia">
+        <div>
+          <p class="label" data-rv="up">Seminari</p>
           <h2 class="h2" data-rv="rise"><span class="line"><span>Seminari al Dojo</span></span></h2>
-          <ul class="rows" data-rv="up">
+          <ul class="righe righe--date" style="margin-top:34px" data-rv="up">
             <li><b>Seminario introduttivo al TaikoDo</b><span>17 febbraio 2018</span></li>
             <li><b>Seminario introduttivo al Taiko</b><span>9 aprile 2017</span></li>
             <li><b>Yoga d'inverno</b><span>29 gennaio 2017</span></li>
             <li><b>Seminario introduttivo di Yoga e Pilates</b><span>6 novembre 2016</span></li>
           </ul>
         </div>
-        <figure class="ph r43 ph--corners" data-rv="img"><img src="assets/img/seminari-3.webp" alt="I partecipanti a un seminario di Taiko nel Dojo" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+        <figure class="ph r43" data-rv="cut"><img src="assets/img/seminari-3.webp" srcset="assets/img/seminari-3-800.webp 800w, assets/img/seminari-3.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="I partecipanti a un seminario di Taiko nel Dojo" width="1600" height="1200" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
-    <section class="cta">
-      <div class="cta__bg"><img data-px="-0.1" src="assets/img/shizen-1.webp" alt="" width="1920" height="1280" loading="lazy" decoding="async"></div>
-      <div class="wrap cta__in">
-        <p class="eyebrow eyebrow--c" data-rv="up">Prossimi appuntamenti</p>
+    <section class="invito">
+      <div class="invito__ph"><img src="assets/img/shizen-1.webp" srcset="assets/img/shizen-1-800.webp 800w, assets/img/shizen-1.webp 1920w" sizes="(min-width:900px) 50vw, 100vw" alt="" width="1920" height="1280" loading="lazy" decoding="async" data-px="0.07"></div>
+      <div class="invito__in">
+        <span class="invito__ja" lang="ja" aria-hidden="true" data-rv="fude">祭</span>
+        <p class="label" data-rv="up">Prossimi appuntamenti</p>
         <h2 class="display" data-rv="rise"><span class="line"><span>Resta in contatto</span></span></h2>
         <p class="lead" data-rv="up">Per informazioni su spettacoli e seminari in programma, scrivici o chiamaci.</p>
-        <div class="cta__row d1" data-rv="up">
-          <a class="btn btn--solid" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+        <div class="invito__az d1" data-rv="up">
+          <a class="btn btn--carta" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           <a class="more" href="galleria.html">Guarda la galleria <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
         </div>
       </div>
@@ -232,15 +246,15 @@
 
   </main>
 
-  <footer class="foot">
+  <footer class="foot sumi">
     <div class="wrap">
       <div class="foot__grid">
         <div class="foot__brand">
-          <img src="assets/img/logo.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="96" height="96" loading="lazy" decoding="async">
-          <p class="small">Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
+          <img src="assets/img/logo-oro.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="360" height="360" loading="lazy" decoding="async">
+          <p>Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
         </div>
         <div>
-          <h3>La Scuola</h3>
+          <h2>La Scuola</h2>
           <ul>
             <li><a href="./">Home</a></li>
             <li><a href="il-dojo.html">Il Dojo</a></li>
@@ -250,7 +264,7 @@
           </ul>
         </div>
         <div>
-          <h3>Le Vie</h3>
+          <h2>Le Vie</h2>
           <ul>
             <li><a href="via-marziale.html">Via Marziale</a></li>
             <li><a href="taiko.html">Taiko Do</a></li>
@@ -258,7 +272,7 @@
           </ul>
         </div>
         <div>
-          <h3>Dove siamo</h3>
+          <h2>Dove siamo</h2>
           <ul>
             <li>Via Cicalesi 242<br>84014 Nocera Inferiore (Salerno)</li>
             <li><a href="tel:+393208792923">320 879 2923</a></li>

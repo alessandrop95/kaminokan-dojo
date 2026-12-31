@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kami No Kan Dojo — Karate, Taiko e discipline olistiche a Nocera Inferiore</title>
 <meta name="description" content="Il Kami No Kan è un autentico Dojo a Nocera Inferiore (Salerno): Karate Do, ZanShinDo, Taiko, Katsugen Undo, Yoga e Pilates. Arte e conoscenza di Sé.">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#f4f1e9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Kami No Kan Dojo">
@@ -17,11 +17,11 @@
 <link rel="canonical" href="https://www.kaminokandojo.it/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<link rel="preload" href="assets/fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yuji-syuku-kanji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/ui/drago-sumi.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/site.css">
-<script>try{if(sessionStorage.getItem('knk-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","@id":"https://www.kaminokandojo.it/#dojo","name":"Kami No Kan Dojo","url":"https://www.kaminokandojo.it/","logo":"https://www.kaminokandojo.it/assets/img/logo.webp","image":"https://www.kaminokandojo.it/assets/og.jpg","description":"Il Kami No Kan è un autentico Dojo a Nocera Inferiore (Salerno): Karate Do, ZanShinDo, Taiko, Katsugen Undo, Yoga e Pilates. Arte e conoscenza di Sé.","address":{"@type":"PostalAddress","streetAddress":"Via Cicalesi 242","addressLocality":"Nocera Inferiore","addressRegion":"SA","postalCode":"84014","addressCountry":"IT"},"telephone":"+39 320 879 2923","email":"amministrazionedojo@libero.it","sameAs":["https://www.facebook.com/kaminokandojo/"],"areaServed":["Nocera Inferiore","Agro Nocerino Sarnese","Salerno"]}</script>
 <script src="js/site.js" defer></script>
 </head>
@@ -30,16 +30,10 @@
 <div class="knk is-motion">
 
   <div class="progress" aria-hidden="true"></div>
-  <div class="intro" aria-hidden="true">
-    <div class="intro__door intro__door--l"></div>
-    <div class="intro__door intro__door--r"></div>
-    <img class="intro__logo" src="assets/img/logo.webp" alt="" width="800" height="800">
-  </div>
-
   <header class="nav">
     <div class="nav__in">
       <a class="brand" href="./" aria-label="Kami No Kan Dojo, torna alla home">
-        <img src="assets/img/logo.webp" alt="" width="52" height="52">
+        <img src="assets/img/logo-sumi.webp" alt="" width="176" height="176">
         <span>Kami No Kan</span>
       </a>
       <nav class="nav__links" aria-label="Principale">
@@ -56,72 +50,110 @@
     </div>
   </header>
   <div class="menu" id="menu">
-    <a href="./" class="i0"><small>01</small>Home</a>
-    <a href="il-dojo.html" class="i1"><small>02</small>Il Dojo</a>
-    <a href="via-marziale.html" class="i2"><small>03</small>Via Marziale</a>
-    <a href="taiko.html" class="i3"><small>04</small>Taiko</a>
-    <a href="discipline-olistiche.html" class="i4"><small>05</small>Discipline Olistiche</a>
-    <a href="eventi.html" class="i5"><small>06</small>Eventi</a>
-    <a href="galleria.html" class="i6"><small>07</small>Galleria</a>
-    <a href="contatti.html" class="i7"><small>08</small>Contatti</a>
+    <div class="menu__porta menu__porta--l"></div>
+    <div class="menu__porta menu__porta--r"></div>
+    <nav class="menu__in" aria-label="Menu">
+      <a href="./" class="i1" aria-current="page"><span class="ja" lang="ja" aria-hidden="true">神館</span><b>Home</b></a>
+      <a href="il-dojo.html" class="i2"><span class="ja" lang="ja" aria-hidden="true">道場</span><b>Il Dojo</b></a>
+      <a href="via-marziale.html" class="i3"><span class="ja" lang="ja" aria-hidden="true">武道</span><b>Via Marziale</b></a>
+      <a href="taiko.html" class="i4"><span class="ja" lang="ja" aria-hidden="true">太鼓</span><b>Taiko</b></a>
+      <a href="discipline-olistiche.html" class="i5"><span class="ja" lang="ja" aria-hidden="true">和</span><b>Discipline Olistiche</b></a>
+      <a href="eventi.html" class="i6"><span class="ja" lang="ja" aria-hidden="true">祭</span><b>Eventi</b></a>
+      <a href="galleria.html" class="i7"><span class="ja" lang="ja" aria-hidden="true">写真</span><b>Galleria</b></a>
+      <a href="contatti.html" class="i8"><span class="ja" lang="ja" aria-hidden="true">連絡</span><b>Contatti</b></a>
+    </nav>
   </div>
 
   <main id="contenuto">
-    <section class="hero onload">
-      <div class="hero__drago" aria-hidden="true">
-        <svg class="hero__enso" viewBox="0 0 600 600" aria-hidden="true"><circle class="ring" cx="300" cy="300" r="296" pathLength="1"></circle></svg>
-        <img src="assets/img/drago-oro.webp" alt="" width="1063" height="1300">
+
+    <!-- Le porte dipinte: scorrendo si aprono sulla sala del Dojo -->
+    <section class="gate onload">
+      <div class="gate__perno">
+      <div class="gate__fronte">
+        <div class="gate__porta gate__porta--l" aria-hidden="true">
+          <div class="gate__arte">
+            <img class="gate__sole" src="assets/ui/sole.webp" alt="" width="900" height="900" decoding="async">
+            <svg class="gate__drago" viewBox="0 0 1063 1300" aria-hidden="true">
+              <mask id="pennello-l" class="pennello" maskUnits="userSpaceOnUse" x="-80" y="-80" width="1223" height="1460">
+              <path pathLength="1" style="--w:250;--T:0.45s;--D:0.75s" d="M646 435C601 413 460 323 375 300C290 278 193 265 135 300C78 335 25 443 30 510C35 578 103 686 165 706C228 726 350 666 405 631C460 596 480 518 495 495"/>
+              <path pathLength="1" style="--w:230;--T:0.75s;--D:0.85s" d="M676 420C713 425 841 408 901 450C961 493 1021 601 1036 676C1051 751 1023 841 991 901C958 961 888 1011 841 1036C793 1061 728 1048 706 1051"/>
+              <path pathLength="1" style="--w:230;--T:1.15s;--D:0.85s" d="M706 1036C683 1026 621 968 571 976C520 983 460 1053 405 1081C350 1109 280 1156 240 1141C200 1126 155 1038 165 991C175 943 253 871 300 856C348 841 405 873 450 901C495 928 528 986 571 1021C613 1056 693 1074 706 1111C718 1149 656 1224 646 1246"/>
+              <path pathLength="1" style="--w:170;--T:0.8s;--D:0.4s" d="M450 255C433 230 345 145 345 105C345 65 415 28 450 15C485 3 538 28 556 30"/>
+              <path pathLength="1" style="--w:90;--T:0.95s;--D:0.35s" d="M631 375C651 355 746 290 751 255C756 220 676 180 661 165"/>
+              <path pathLength="1" style="--w:170;--T:1.45s;--D:0.4s" d="M195 886C178 878 113 868 90 841C68 813 50 733 60 721C70 708 135 758 150 766"/>
+              <path pathLength="1" style="--w:170;--T:1.5s;--D:0.35s" d="M510 931C525 916 578 848 601 841C623 833 638 878 646 886"/>
+              <rect x="-80" y="-80" width="1223" height="1460" fill="#fff"/>
+              </mask>
+              <image href="assets/ui/drago-sumi.webp" width="1063" height="1300" mask="url(#pennello-l)"></image>
+            </svg>
+          </div>
+        </div>
+        <div class="gate__porta gate__porta--r" aria-hidden="true">
+          <div class="gate__arte">
+            <img class="gate__sole" src="assets/ui/sole.webp" alt="" width="900" height="900" decoding="async">
+            <svg class="gate__drago" viewBox="0 0 1063 1300" aria-hidden="true">
+              <mask id="pennello-r" class="pennello" maskUnits="userSpaceOnUse" x="-80" y="-80" width="1223" height="1460">
+              <path pathLength="1" style="--w:250;--T:0.45s;--D:0.75s" d="M646 435C601 413 460 323 375 300C290 278 193 265 135 300C78 335 25 443 30 510C35 578 103 686 165 706C228 726 350 666 405 631C460 596 480 518 495 495"/>
+              <path pathLength="1" style="--w:230;--T:0.75s;--D:0.85s" d="M676 420C713 425 841 408 901 450C961 493 1021 601 1036 676C1051 751 1023 841 991 901C958 961 888 1011 841 1036C793 1061 728 1048 706 1051"/>
+              <path pathLength="1" style="--w:230;--T:1.15s;--D:0.85s" d="M706 1036C683 1026 621 968 571 976C520 983 460 1053 405 1081C350 1109 280 1156 240 1141C200 1126 155 1038 165 991C175 943 253 871 300 856C348 841 405 873 450 901C495 928 528 986 571 1021C613 1056 693 1074 706 1111C718 1149 656 1224 646 1246"/>
+              <path pathLength="1" style="--w:170;--T:0.8s;--D:0.4s" d="M450 255C433 230 345 145 345 105C345 65 415 28 450 15C485 3 538 28 556 30"/>
+              <path pathLength="1" style="--w:90;--T:0.95s;--D:0.35s" d="M631 375C651 355 746 290 751 255C756 220 676 180 661 165"/>
+              <path pathLength="1" style="--w:170;--T:1.45s;--D:0.4s" d="M195 886C178 878 113 868 90 841C68 813 50 733 60 721C70 708 135 758 150 766"/>
+              <path pathLength="1" style="--w:170;--T:1.5s;--D:0.35s" d="M510 931C525 916 578 848 601 841C623 833 638 878 646 886"/>
+              <rect x="-80" y="-80" width="1223" height="1460" fill="#fff"/>
+              </mask>
+              <image href="assets/ui/drago-sumi.webp" width="1063" height="1300" mask="url(#pennello-r)"></image>
+            </svg>
+          </div>
+        </div>
+        <div class="gate__kamoi" aria-hidden="true"></div>
+        <div class="gate__testo">
+          <div class="wrap">
+            <p class="label su">Centro per le Arti Tradizionali</p>
+            <h1 class="display">
+              <span class="line"><span class="i1">Arte e</span></span>
+              <span class="line"><span class="i2">conoscenza</span></span>
+              <span class="line"><span class="i3">di Sé</span></span>
+            </h1>
+            <p class="lead su i4">Un autentico Dojo: un luogo di pratica della Via di conoscenza di Sé, attraverso Arti e discipline Orientali.</p>
+            <div class="gate__az su i5">
+              <a class="btn" href="contatti.html">Inizia a praticare <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+              <a class="more" href="il-dojo.html">Scopri il Dojo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="gate__tate ja fude" lang="ja" aria-hidden="true">
+          <span class="i1">神</span><span class="i2">館</span><span class="i3">道</span><span class="i4">場</span>
+          <i class="hanko timbro i6">神</i>
+        </div>
+        <div class="gate__piede">
+          <span class="cue"><i></i>Scorri per entrare</span>
+          <span>Nocera Inferiore · Salerno</span>
+        </div>
       </div>
-      <div class="hero__tate" lang="ja" aria-hidden="true">
-        <span class="fadeup i6">神</span>
-        <span class="fadeup i7">館</span>
-        <span class="fadeup i8">道</span>
-        <span class="fadeup i9">場</span>
-        <span class="hanko fadeup i11">神</span>
-      </div>
-      <div class="wrap">
-        <div class="hero__in">
-          <p class="eyebrow fadeup">Centro per le Arti Tradizionali</p>
-          <h1 class="display hero__title">
-            <span class="line"><span class="i1">Arte e</span></span>
-            <span class="line"><span class="i2">conoscenza</span></span>
-            <span class="line"><span class="i3">di <span class="oro">Sé</span></span></span>
-          </h1>
-          <p class="lead hero__sub fadeup i5">Un autentico Dojo: un luogo di pratica della Via di conoscenza di Sé, attraverso Arti e discipline Orientali.</p>
-          <div class="hero__cta fadeup i6">
-            <a class="btn btn--solid" href="contatti.html">Inizia a praticare <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-            <a class="more" href="il-dojo.html">Scopri il Dojo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+      <div class="gate__sala">
+        <img src="assets/img/sala-giorno.webp" srcset="assets/img/sala-giorno-900.webp 900w, assets/img/sala-giorno-1500.webp 1500w, assets/img/sala-giorno.webp 2200w" sizes="(max-aspect-ratio:66/100) 66vh, 100vw" alt="La sala del Dojo: le capriate in legno, il gong, la calligrafia, il grande tamburo e il tatami" width="2200" height="3734" decoding="async" fetchpriority="low">
+        <div class="gate__targa">
+          <span class="ja" lang="ja" aria-hidden="true">道場</span>
+          <div>
+            <h2 class="h2">Un luogo fuori dall'ordinario</h2>
+            <p class="lead">Armonia e bellezza contraddistinguono il nostro Dojo.</p>
           </div>
         </div>
       </div>
-      <div class="hero__foot fadeup i9">
-        <span class="cue"><i></i>Scorri</span>
-        <span>Nocera Inferiore · Salerno</span>
       </div>
     </section>
-    <section class="portal" data-pin="1">
-      <div class="portal__pin">
-        <div class="portal__img"><img src="assets/img/dojo-sala-sera.webp" alt="La sala del Dojo di sera: le capriate in legno illuminate e, sul fondo, il grande tamburo" width="1800" height="1682" loading="lazy" decoding="async"></div>
-        <div class="portal__txt">
-          <span class="ja" lang="ja">道場</span>
-          <h2 class="h2">Un luogo fuori dall'ordinario</h2>
-          <p class="lead">Armonia e bellezza contraddistinguono il nostro Dojo.</p>
-        </div>
-        <p class="portal__hint">Scorri per entrare</p>
-      </div>
-    </section>
+
+    <!-- La Scuola -->
     <section class="sec">
-      <div class="wrap split">
-        <div class="collage">
-          <figure class="ph ph--px r45 ph--line" data-rv="img"><img data-px="0.07" src="assets/img/dojo-soglia.webp" alt="La soglia in legno intagliato che introduce alla sala di pratica" width="1080" height="1822" loading="lazy" decoding="async"><span class="hanko ph__seal" lang="ja" aria-hidden="true">神</span></figure>
-          <figure class="ph ph--px ph--b r34 d1" data-rv="img"><img data-px="-0.05" src="assets/img/dojo-bonsai.webp" alt="Un bonsai davanti alla calligrafia" width="1080" height="1637" loading="lazy" decoding="async"></figure>
+      <div class="wrap coppia coppia--57">
+        <div class="gruppo">
+          <figure class="ph ph--px r45" data-rv="cut"><img src="assets/img/nicchia.webp" srcset="assets/img/nicchia-800.webp 800w, assets/img/nicchia.webp 1300w" sizes="(min-width:900px) 34vw, 84vw" alt="La sala del Dojo di lato: le capriate in legno, la nicchia con la calligrafia e, sul fondo, il grande tamburo" width="1300" height="1629" loading="lazy" decoding="async" data-px="0.07"></figure>
+          <figure class="ph r34 d2" data-rv="cut"><img src="assets/img/bonsai.webp" srcset="assets/img/bonsai-800.webp 800w, assets/img/bonsai.webp 1200w" sizes="(min-width:900px) 18vw, 44vw" alt="Un bonsai davanti alla calligrafia" width="1200" height="1605" loading="lazy" decoding="async"></figure>
         </div>
-        <div class="stack">
-          <p class="eyebrow" data-rv="up">La Scuola</p>
-          <h2 class="h2" data-rv="rise">
-            <span class="line"><span>Erede di una storica</span></span>
-            <span class="line"><span class="i1">tradizione marziale</span></span>
-          </h2>
+        <div class="pila">
+          <p class="label" data-rv="up">La Scuola</p>
+          <h2 class="h2" data-rv="rise"><span class="line"><span>Erede di una storica</span></span><span class="line"><span class="i1">tradizione marziale</span></span></h2>
           <p class="lead" data-rv="up">Il Kami No Kan è un autentico Dojo: un luogo di pratica della Via di conoscenza di Sé.</p>
           <p class="txt" data-rv="up">Una scuola erede della storica tradizione marziale del nostro territorio, in cui si tramandano i più alti e nobili valori marziali: lealtà e giustizia, disciplina e rispetto, determinazione e coraggio.</p>
           <p class="txt" data-rv="up">Qui si ricerca l'essenza più vera e profonda delle Arti Marziali, non sempre rispettata dalla straordinaria diffusione di queste discipline in Occidente.</p>
@@ -129,66 +161,66 @@
         </div>
       </div>
     </section>
-    <div class="marquee" role="img" aria-label="I valori della Scuola: lealtà, giustizia, disciplina, rispetto, determinazione, coraggio">
-      <div class="marquee__track" aria-hidden="true">
-        <div class="marquee__set"><span>Lealtà</span><i></i><span class="o">Giustizia</span><i></i><span>Disciplina</span><i></i><span class="o">Rispetto</span><i></i><span>Determinazione</span><i></i><span class="o">Coraggio</span><i></i></div>
-        <div class="marquee__set"><span>Lealtà</span><i></i><span class="o">Giustizia</span><i></i><span>Disciplina</span><i></i><span class="o">Rispetto</span><i></i><span>Determinazione</span><i></i><span class="o">Coraggio</span><i></i></div>
+
+    <!-- I valori -->
+    <div class="fascia" role="img" aria-label="I valori della Scuola: lealtà, giustizia, disciplina, rispetto, determinazione, coraggio">
+      <div class="fascia__riga" aria-hidden="true">
+        <div class="fascia__set"><span>Lealtà</span><i></i><span>Giustizia</span><i></i><span>Disciplina</span><i></i><span>Rispetto</span><i></i><span>Determinazione</span><i></i><span>Coraggio</span><i></i></div>
+        <div class="fascia__set"><span>Lealtà</span><i></i><span>Giustizia</span><i></i><span>Disciplina</span><i></i><span>Rispetto</span><i></i><span>Determinazione</span><i></i><span>Coraggio</span><i></i></div>
       </div>
     </div>
-    <section class="sec sec--alt">
+
+    <!-- Le Vie: un paravento a tre ante -->
+    <section class="sec">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">道</span>
           <div>
-            <p class="eyebrow" data-rv="up">Le Vie</p>
+            <p class="label" data-rv="up">Le Vie</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>Le Vie del Dojo</span></span></h2>
           </div>
           <p class="txt" data-rv="up">Arti e discipline Orientali volte ad uno sviluppo armonico dell'Uomo.</p>
         </div>
-        <div class="vie" data-rv="up">
+        <div class="byobu" data-paravento>
           <a class="via" href="via-marziale.html">
-            <img src="assets/img/karate-kata.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async">
-            <span class="via__kanji" lang="ja" aria-hidden="true">武道</span>
+            <span class="via__ph"><img src="assets/img/bunkai.webp" srcset="assets/img/bunkai-800.webp 800w, assets/img/bunkai.webp 1500w" sizes="(min-width:900px) 31vw, 100vw" alt="" width="1500" height="1284" loading="lazy" decoding="async"></span>
+            <span class="cart" lang="ja" aria-hidden="true">武道</span>
             <span class="via__in">
-              <span class="via__num">01</span>
+              <span class="via__n" lang="ja" aria-hidden="true">壱</span>
               <span class="via__t">Via Marziale</span>
-              <span class="via__list"><span>ZanShinDo</span><span>Karate Do</span><span>Karate Agonistico</span></span>
-              <span class="via__more"><span><span>Una Via graduale di autoconoscenza che passa attraverso il coraggio. <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span></span></span>
+              <span class="via__voci"><span>ZanShinDo</span><span>Karate Do</span><span>Karate Agonistico</span></span>
+              <span class="via__txt">Una Via graduale di autoconoscenza che passa attraverso il coraggio. <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
             </span>
           </a>
           <a class="via" href="taiko.html">
-            <img src="assets/img/taiko-tomoe-nuovo.webp" alt="" width="2000" height="1331" loading="lazy" decoding="async">
-            <span class="via__kanji" lang="ja" aria-hidden="true">太鼓</span>
+            <span class="via__ph"><img src="assets/img/matsuri-taiko.webp" srcset="assets/img/matsuri-taiko-800.webp 800w, assets/img/matsuri-taiko.webp 1600w" sizes="(min-width:900px) 31vw, 100vw" alt="" width="1600" height="1074" loading="lazy" decoding="async"></span>
+            <span class="cart" lang="ja" aria-hidden="true">太鼓</span>
             <span class="via__in">
-              <span class="via__num">02</span>
+              <span class="via__n" lang="ja" aria-hidden="true">弐</span>
               <span class="via__t">Taiko Do</span>
-              <span class="via__list"><span>La Via dei Tamburi Giapponesi</span></span>
-              <span class="via__more"><span><span>Un suono ritmico e possente, come il battito del cuore. <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span></span></span>
+              <span class="via__voci"><span>La Via dei Tamburi Giapponesi</span></span>
+              <span class="via__txt">Un suono ritmico e possente, come il battito del cuore. <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
             </span>
           </a>
           <a class="via" href="discipline-olistiche.html">
-            <img src="assets/img/yoga-tramonto.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async">
-            <span class="via__kanji" lang="ja" aria-hidden="true">和</span>
+            <span class="via__ph"><img src="assets/img/yoga-tramonto.webp" srcset="assets/img/yoga-tramonto-800.webp 800w, assets/img/yoga-tramonto.webp 1200w" sizes="(min-width:900px) 31vw, 100vw" alt="" width="1200" height="1600" loading="lazy" decoding="async"></span>
+            <span class="cart" lang="ja" aria-hidden="true">和</span>
             <span class="via__in">
-              <span class="via__num">03</span>
+              <span class="via__n" lang="ja" aria-hidden="true">参</span>
               <span class="via__t">Discipline Olistiche</span>
-              <span class="via__list"><span>Katsugen Undo</span><span>Yoga</span><span>Pilates</span></span>
-              <span class="via__more"><span><span>Legare gli opposti per ricercare l'equilibrio interiore. <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span></span></span>
+              <span class="via__voci"><span>Katsugen Undo</span><span>Yoga</span><span>Pilates</span></span>
+              <span class="via__txt">Legare gli opposti per ricercare l'equilibrio interiore. <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
             </span>
           </a>
         </div>
       </div>
     </section>
-    <section class="sec">
+
+    <!-- Bushidō -->
+    <section class="sec sumi">
       <div class="wrap">
-        <div class="sec__head">
-          <div>
-            <p class="eyebrow" data-rv="up">Bushidō</p>
-            <h2 class="h2" data-rv="rise"><span class="line"><span>Le sette virtù</span></span></h2>
-          </div>
-          <p class="txt" data-rv="up">Il Bushido si fonda su sette concetti fondamentali. Scegli una virtù per leggerla.</p>
-        </div>
         <div class="bushido">
-          <div class="stage" data-rv="fade">
+          <div class="stage" data-rv="up">
             <svg class="enso stage__prog a" viewBox="0 0 600 600" aria-hidden="true"><g transform="rotate(112 300 300)"><ellipse class="enso__blot" cx="549.66" cy="286.92" rx="13.52" ry="17.16"/><path class="enso__b" pathLength="1" d="M534.36 295.81A236.13 236.13 0 1 1 328.51 64.88" stroke-width="1.2" opacity="0.68"/><path class="enso__b" pathLength="1" d="M536.7 279.79A238.63 238.63 0 1 1 396.21 79.86" stroke-width="2.4" opacity="0.87"/><path class="enso__b" pathLength="1" d="M542.59 306.47A242.73 242.73 0 1 1 460.05 118.56" stroke-width="2.02" opacity="0.88"/><path class="enso__b" pathLength="1" d="M542.11 275.14A242.82 242.82 0 1 1 430.67 93.1" stroke-width="2.89" opacity="0.81"/><path class="enso__b" pathLength="1" d="M543.94 287.77A244.93 244.93 0 1 1 470.9 123.57" stroke-width="3.41" opacity="0.94"/><path class="enso__b" pathLength="1" d="M548.57 282.04A248.56 248.56 0 1 1 503.37 155.38" stroke-width="4.69" opacity="0.54"/><path class="enso__b" pathLength="1" d="M549.75 284.78A248.75 248.75 0 1 1 507.39 159.49" stroke-width="3.86" opacity="0.6"/><path class="enso__b" pathLength="1" d="M551.3 284.61A251.16 251.16 0 1 1 500.29 146.37" stroke-width="3.77" opacity="0.56"/><path class="enso__b" pathLength="1" d="M554.16 275.81A255.04 255.04 0 1 1 490.85 130.38" stroke-width="3.64" opacity="0.57"/><path class="enso__b" pathLength="1" d="M556.71 299.7A257.71 257.71 0 1 1 486.97 125.54" stroke-width="2.89" opacity="0.69"/><path class="enso__b" pathLength="1" d="M558.13 292.84A258.57 258.57 0 1 1 429.66 78.42" stroke-width="2.35" opacity="0.68"/><path class="enso__b" pathLength="1" d="M563.56 281.9A262 262 0 1 1 384.16 51.18" stroke-width="1.98" opacity="0.71"/><path class="enso__b" pathLength="1" d="M562.85 291.46A263.28 263.28 0 1 1 363.54 44.94" stroke-width="1.2" opacity="0.81"/><path class="enso__b" pathLength="1" style="--s:0.65;--l:0.23" d="M128.46 142.67A232.77 232.77 0 0 1 421.23 101.29" stroke-width="1.39" opacity="0.55"/><path class="enso__b" pathLength="1" style="--s:0.63;--l:0.33" d="M76.63 145.15A271.8 271.8 0 0 1 531.14 157.01" stroke-width="1.42" opacity="0.57"/><path class="enso__b" pathLength="1" style="--s:0.52;--l:0.17" d="M72.21 309.22A227.98 227.98 0 0 1 173.24 110.51" stroke-width="1.52" opacity="0.55"/><path class="enso__b" pathLength="1" style="--s:0.71;--l:0.32" d="M175.16 62.64A268.19 268.19 0 0 1 564.47 255.48" stroke-width="1.88" opacity="0.48"/><path class="enso__b" pathLength="1" style="--s:0.62;--l:0.28" d="M97.46 186.16A232.34 232.34 0 0 1 432.96 109.47" stroke-width="1.09" opacity="0.51"/></g></svg>
             <div class="glyph"><img src="assets/img/virtu-centro-1.webp" alt="Kanji di Gi" width="580" height="580" loading="lazy" decoding="async"></div>
             <div class="glyph"><img src="assets/img/virtu-centro-2.webp" alt="Kanji di Rei" width="580" height="580" loading="lazy" decoding="async"></div>
@@ -198,123 +230,141 @@
             <div class="glyph"><img src="assets/img/virtu-centro-6.webp" alt="Kanji di Makoto" width="580" height="580" loading="lazy" decoding="async"></div>
             <div class="glyph"><img src="assets/img/virtu-centro-7.webp" alt="Kanji di Chugi" width="580" height="580" loading="lazy" decoding="async"></div>
           </div>
-          <div class="virtues" data-rv="up">
+          <div class="bushido__testo">
+            <div class="testa">
+              <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">武士道</span>
+              <div>
+                <p class="label" data-rv="up">Bushidō</p>
+                <h2 class="h2" data-rv="rise"><span class="line"><span>Le sette virtù</span></span></h2>
+                <p class="txt" data-rv="up">Il Bushido si fonda su sette concetti fondamentali. Scegli una virtù per leggerla.</p>
+              </div>
+            </div>
+            <div class="virtues" data-rv="up">
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">01</span><span class="virtue__t">Gi</span><span class="virtue__s">Onestà e Giustizia</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">一</span><span class="virtue__t">Gi</span><span class="virtue__s">Onestà e Giustizia</span>
               <span class="virtue__d"><span><span>Sii scrupolosamente onesto nei rapporti con gli altri, credi nella giustizia che proviene non dalle altre persone ma da te stesso.</span></span></span>
             </button>
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">02</span><span class="virtue__t">Rei</span><span class="virtue__s">Gentile Cortesia</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">二</span><span class="virtue__t">Rei</span><span class="virtue__s">Gentile Cortesia</span>
               <span class="virtue__d"><span><span>Il rispetto è dovuto anche ai nemici: il miglior combattimento è quello evitato.</span></span></span>
             </button>
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">03</span><span class="virtue__t">Yu</span><span class="virtue__s">Eroico Coraggio</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">三</span><span class="virtue__t">Yu</span><span class="virtue__s">Eroico Coraggio</span>
               <span class="virtue__d"><span><span>Superare la paura e vivere pienamente: l'eroico coraggio non è cieco, ma intelligente e forte.</span></span></span>
             </button>
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">04</span><span class="virtue__t">Meiyo</span><span class="virtue__s">Onore</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">四</span><span class="virtue__t">Meiyo</span><span class="virtue__s">Onore</span>
               <span class="virtue__d"><span><span>Vi è un solo giudice dell'onore del Samurai: lui stesso.</span></span></span>
             </button>
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">05</span><span class="virtue__t">Jin</span><span class="virtue__s">Compassione</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">五</span><span class="virtue__t">Jin</span><span class="virtue__s">Compassione</span>
               <span class="virtue__d"><span><span>La propria forza va utilizzata per il bene comune.</span></span></span>
             </button>
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">06</span><span class="virtue__t">Makoto</span><span class="virtue__s">Completa Sincerità</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">六</span><span class="virtue__t">Makoto</span><span class="virtue__s">Completa Sincerità</span>
               <span class="virtue__d"><span><span>Per il Samurai parlare e agire sono la medesima cosa.</span></span></span>
             </button>
             <button type="button" class="virtue" aria-expanded="false">
-              <span class="virtue__n">07</span><span class="virtue__t">Chugi</span><span class="virtue__s">Dovere e Lealtà</span>
+              <span class="virtue__n" lang="ja" aria-hidden="true">七</span><span class="virtue__t">Chugi</span><span class="virtue__s">Dovere e Lealtà</span>
               <span class="virtue__d"><span><span>Assumersi la piena responsabilità e restare fieramente fedele a coloro di cui si è responsabili.</span></span></span>
             </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section class="quote">
-      <div class="quote__bg"><img data-px="-0.12" src="assets/img/giardino-sentiero.webp" alt="" width="2000" height="1350" loading="lazy" decoding="async"></div>
-      <div>
-        <blockquote data-rv="up">Una scuola in cui l'Arte è vissuta come mezzo di massima espressione di Sé, di ricerca di bellezza e perfezione, di consapevolezza dell'unità con se stessi e gli altri.</blockquote>
-        <div class="quote__by d1" data-rv="up">
-          <span class="hanko" lang="ja" aria-hidden="true">神</span>
-          <span><b>M° Massimiliano Mercede</b>Fondatore e Direttore Tecnico</span>
+
+    <!-- Le parole del Maestro -->
+    <section class="cita">
+      <div class="cita__ph"><img src="assets/img/giardino-sentiero.webp" srcset="assets/img/giardino-sentiero-800.webp 800w, assets/img/giardino-sentiero.webp 1900w" sizes="100vw" alt="" width="1900" height="1282" loading="lazy" decoding="async" data-px="0.08"></div>
+      <div class="kake" data-rv="roll">
+        <div class="kake__in">
+          <blockquote>Una scuola in cui l'Arte è vissuta come mezzo di massima espressione di Sé, di ricerca di bellezza e perfezione, di consapevolezza dell'unità con se stessi e gli altri.</blockquote>
+          <div class="firma">
+            <span class="hanko" lang="ja" aria-hidden="true">神</span>
+            <span><b>M° Massimiliano Mercede</b>Fondatore e Direttore Tecnico</span>
+          </div>
         </div>
+        <div class="kake__asta" aria-hidden="true"></div>
       </div>
     </section>
+
+    <!-- Eventi -->
     <section class="sec">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">祭</span>
           <div>
-            <p class="eyebrow" data-rv="up">Eventi</p>
-            <h2 class="h2" data-rv="rise"><span class="line"><span>Spettacoli, Matsuri e seminari</span></span></h2>
+            <p class="label" data-rv="up">Eventi</p>
+            <h2 class="h2" data-rv="rise"><span class="line"><span>Spettacoli, Matsuri</span></span><span class="line"><span class="i1">e seminari</span></span></h2>
           </div>
           <a class="more" href="eventi.html" data-rv="up">Tutti gli eventi <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
         </div>
-        <div class="ev-home">
-          <a class="card" href="eventi.html" data-rv="up">
-            <img src="assets/img/shinka-palco.webp" alt="" width="2000" height="1233" loading="lazy" decoding="async">
-            <span class="card__date">Dicembre 2025</span>
-            <span class="card__t">SHINKA — I 20 anni della nostra Scuola</span>
-            <span class="card__d">Spettacolo di Tamburi Giapponesi Taiko con gli artisti del Kyo Shin Do di Genova e gli allievi della scuola.</span>
+        <div class="eventi">
+          <a class="evento" href="eventi.html">
+            <figure class="ph r32" data-rv="cut"><img src="assets/img/shinka-palco.webp" srcset="assets/img/shinka-palco-800.webp 800w, assets/img/shinka-palco.webp 1900w" sizes="(min-width:900px) 58vw, 100vw" alt="" width="1900" height="1062" loading="lazy" decoding="async"></figure>
+            <span class="evento__q">Dicembre 2025</span>
+            <span class="evento__t">SHINKA — I 20 anni della nostra Scuola</span>
+            <span class="evento__d">Spettacolo di Tamburi Giapponesi Taiko con gli artisti del Kyo Shin Do di Genova e gli allievi della scuola.</span>
           </a>
-          <a class="card d1" href="eventi.html" data-rv="up">
-            <img src="assets/img/shizen-2.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async">
-            <span class="card__date">Maggio 2018</span>
-            <span class="card__t">Shizen — L'Eco della Natura</span>
-            <span class="card__d">Concerto di Taiko al Teatro Diana di Nocera Inferiore, con la partecipazione degli AZUMA.</span>
+          <a class="evento" href="eventi.html">
+            <figure class="ph r169" data-rv="cut"><img src="assets/img/shizen-2.webp" srcset="assets/img/shizen-2-800.webp 800w, assets/img/shizen-2.webp 1800w" sizes="(min-width:900px) 34vw, 100vw" alt="" width="1800" height="1200" loading="lazy" decoding="async"></figure>
+            <span class="evento__q">Maggio 2018</span>
+            <span class="evento__t">Shizen — L'Eco della Natura</span>
+            <span class="evento__d">Concerto di Taiko al Teatro Diana di Nocera Inferiore, con la partecipazione degli AZUMA.</span>
           </a>
-          <a class="card d2" href="eventi.html" data-rv="up">
-            <img src="assets/img/kaiser-drums.webp" alt="" width="1600" height="960" loading="lazy" decoding="async">
-            <span class="card__date">Giugno 2018</span>
-            <span class="card__t">Taiko Kaiser Drums</span>
-            <span class="card__d">Concerto internazionale a Düsseldorf, con il Kyoshindo.</span>
+          <a class="evento" href="eventi.html">
+            <figure class="ph r169" data-rv="cut"><img src="assets/img/kaiser-drums.webp" srcset="assets/img/kaiser-drums-800.webp 800w, assets/img/kaiser-drums.webp 1600w" sizes="(min-width:900px) 34vw, 100vw" alt="" width="1600" height="960" loading="lazy" decoding="async"></figure>
+            <span class="evento__q">Giugno 2018</span>
+            <span class="evento__t">Taiko Kaiser Drums</span>
+            <span class="evento__d">Concerto internazionale a Düsseldorf, con il Kyoshindo.</span>
           </a>
         </div>
       </div>
     </section>
-    <section class="sec sec--alt">
+
+    <!-- Galleria: il rotolo illustrato -->
+    <section class="sec sec--2">
       <div class="wrap">
-        <div class="sec__head">
+        <div class="testa">
+          <span class="testa__ja" lang="ja" aria-hidden="true" data-rv="fude">写真</span>
           <div>
-            <p class="eyebrow" data-rv="up">Galleria</p>
+            <p class="label" data-rv="up">Galleria</p>
             <h2 class="h2" data-rv="rise"><span class="line"><span>Momenti di pratica</span></span></h2>
           </div>
           <a class="more" href="galleria.html" data-rv="up">Apri la galleria <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
         </div>
       </div>
-      <div class="reel" data-rv="fade">
-        <div class="reel__track">
-          <div class="reel__set">
-            <img src="assets/img/shinka-rosso.webp" alt="SHINKA: il palco in luce rossa davanti agli allievi schierati" width="2000" height="1251" loading="lazy" decoding="async">
-            <img src="assets/img/bunkai.webp" alt="Applicazione di una tecnica di Karate" width="1500" height="1284" loading="lazy" decoding="async">
-            <img src="assets/img/dojo-kamiza.webp" alt="Il gong, la calligrafia e il grande tamburo con il mitsudomoe" width="2000" height="1314" loading="lazy" decoding="async">
-            <img src="assets/img/kanku-dai.webp" alt="Kata sulla spiaggia al tramonto" width="1600" height="1200" loading="lazy" decoding="async">
-            <img src="assets/img/matsuri-taiko.webp" alt="Taiko al Matsuri" width="1600" height="1074" loading="lazy" decoding="async">
-            <img src="assets/img/giardino-bambu.webp" alt="Bambù e lanterna accesa nel giardino" width="1080" height="1511" loading="lazy" decoding="async">
+      <div class="emaki" data-rv="srotola">
+        <div class="emaki__vista" tabindex="0" role="region" aria-label="Momenti di pratica: foto da scorrere">
+          <div class="emaki__riga">
+            <img src="assets/img/shinka-rosso.webp" srcset="assets/img/shinka-rosso-800.webp 800w, assets/img/shinka-rosso.webp 1900w" sizes="(min-width:900px) 57vw, 504px" alt="SHINKA: il palco in luce rossa davanti agli allievi schierati" width="1900" height="1132" loading="lazy" decoding="async">
+            <img src="assets/img/bunkai.webp" srcset="assets/img/bunkai-800.webp 800w, assets/img/bunkai.webp 1500w" sizes="(min-width:900px) 40vw, 350px" alt="Applicazione di una tecnica di Karate" width="1500" height="1284" loading="lazy" decoding="async">
+            <img src="assets/img/dojo-kamiza.webp" srcset="assets/img/dojo-kamiza-800.webp 800w, assets/img/dojo-kamiza.webp 1900w" sizes="(min-width:900px) 52vw, 457px" alt="Il gong, la calligrafia e il grande tamburo con il mitsudomoe" width="1900" height="1246" loading="lazy" decoding="async">
+            <img src="assets/img/kanku-dai.webp" srcset="assets/img/kanku-dai-800.webp 800w, assets/img/kanku-dai.webp 1600w" sizes="(min-width:900px) 45vw, 400px" alt="Kata sulla spiaggia al tramonto" width="1600" height="1200" loading="lazy" decoding="async">
+            <img src="assets/img/matsuri-taiko.webp" srcset="assets/img/matsuri-taiko-800.webp 800w, assets/img/matsuri-taiko.webp 1600w" sizes="(min-width:900px) 51vw, 447px" alt="Taiko al Matsuri" width="1600" height="1074" loading="lazy" decoding="async">
+            <img src="assets/img/giardino-bambu.webp" srcset="assets/img/giardino-bambu-800.webp 800w, assets/img/giardino-bambu.webp 1080w" sizes="(min-width:900px) 25vw, 220px" alt="Bambù e lanterna accesa nel giardino" width="1080" height="1473" loading="lazy" decoding="async">
             <img src="assets/img/karate-kumite.webp" alt="Kumite al Matsuri" width="1066" height="1600" loading="lazy" decoding="async">
-            <img src="assets/img/shinka-samurai.webp" alt="SHINKA: un samurai in armatura davanti al grande tamburo" width="1080" height="1679" loading="lazy" decoding="async">
+            <img src="assets/img/shinka-samurai.webp" srcset="assets/img/shinka-samurai-800.webp 800w, assets/img/shinka-samurai.webp 1080w" sizes="(min-width:900px) 22vw, 193px" alt="SHINKA: un samurai in armatura davanti al grande tamburo" width="1080" height="1679" loading="lazy" decoding="async">
           </div>
-          <div class="reel__set" aria-hidden="true">
-            <img src="assets/img/shinka-rosso.webp" alt="" width="2000" height="1251" loading="lazy" decoding="async">
-            <img src="assets/img/bunkai.webp" alt="" width="1500" height="1284" loading="lazy" decoding="async">
-            <img src="assets/img/dojo-kamiza.webp" alt="" width="2000" height="1314" loading="lazy" decoding="async">
-            <img src="assets/img/kanku-dai.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-            <img src="assets/img/matsuri-taiko.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async">
-            <img src="assets/img/giardino-bambu.webp" alt="" width="1080" height="1511" loading="lazy" decoding="async">
-            <img src="assets/img/karate-kumite.webp" alt="" width="1066" height="1600" loading="lazy" decoding="async">
-            <img src="assets/img/shinka-samurai.webp" alt="" width="1080" height="1679" loading="lazy" decoding="async">
-          </div>
+        </div>
+        <div class="wrap emaki__com">
+          <button class="tasto" type="button" data-verso="-1" aria-label="Foto precedenti"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></button>
+          <button class="tasto" type="button" data-verso="1" aria-label="Foto successive"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+          <span class="emaki__bar" aria-hidden="true"><i></i></span>
         </div>
       </div>
     </section>
-    <section class="cta">
-      <div class="cta__bg"><img data-px="-0.1" src="assets/img/giardino-zen-largo.webp" alt="" width="2000" height="1350" loading="lazy" decoding="async"></div>
-      <div class="wrap cta__in">
-        <p class="eyebrow eyebrow--c" data-rv="up">Contatti</p>
+
+    <section class="invito">
+      <div class="invito__ph"><img src="assets/img/giardino-zen-largo.webp" srcset="assets/img/giardino-zen-largo-800.webp 800w, assets/img/giardino-zen-largo.webp 1900w" sizes="(min-width:900px) 50vw, 100vw" alt="" width="1900" height="1282" loading="lazy" decoding="async" data-px="0.07"></div>
+      <div class="invito__in">
+        <span class="invito__ja" lang="ja" aria-hidden="true" data-rv="fude">入門</span>
+        <p class="label" data-rv="up">Contatti</p>
         <h2 class="display" data-rv="rise"><span class="line"><span>Il Dojo ti aspetta</span></span></h2>
         <p class="lead" data-rv="up">Via Cicalesi 242, Nocera Inferiore (Salerno)</p>
-        <div class="cta__row d1" data-rv="up">
-          <a class="btn btn--solid" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+        <div class="invito__az d1" data-rv="up">
+          <a class="btn btn--carta" href="contatti.html">Contattaci <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           <a class="more" href="tel:+393208792923">320 879 2923</a>
         </div>
       </div>
@@ -322,15 +372,15 @@
 
   </main>
 
-  <footer class="foot">
+  <footer class="foot sumi">
     <div class="wrap">
       <div class="foot__grid">
         <div class="foot__brand">
-          <img src="assets/img/logo.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="96" height="96" loading="lazy" decoding="async">
-          <p class="small">Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
+          <img src="assets/img/logo-oro.webp" alt="Kami No Kan Dojo — Arte e Conoscenza di Sé" width="360" height="360" loading="lazy" decoding="async">
+          <p>Associazione Kami No Kan<br>Centro per le Arti Tradizionali</p>
         </div>
         <div>
-          <h3>La Scuola</h3>
+          <h2>La Scuola</h2>
           <ul>
             <li><a href="./">Home</a></li>
             <li><a href="il-dojo.html">Il Dojo</a></li>
@@ -340,7 +390,7 @@
           </ul>
         </div>
         <div>
-          <h3>Le Vie</h3>
+          <h2>Le Vie</h2>
           <ul>
             <li><a href="via-marziale.html">Via Marziale</a></li>
             <li><a href="taiko.html">Taiko Do</a></li>
@@ -348,7 +398,7 @@
           </ul>
         </div>
         <div>
-          <h3>Dove siamo</h3>
+          <h2>Dove siamo</h2>
           <ul>
             <li>Via Cicalesi 242<br>84014 Nocera Inferiore (Salerno)</li>
             <li><a href="tel:+393208792923">320 879 2923</a></li>

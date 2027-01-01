@@ -1,49 +1,60 @@
 /* ==========================================================================
    Kami No Kan Dojo — foglio di stile condiviso da tutte le pagine
 
-   Colori     washi (carta) · sumi (inchiostro) · shu (vermiglio) · oro del logo
-   Foto       mai sotto un velo scuro: i testi stanno accanto, su carta
+   Materiali  lacca nera (urushi) · foglia d'oro a fogli quadrati (kinpaku)
+              borchie dorate agli angoli (kazari-kanagu) · polvere d'oro (maki-e)
+              il rosso resta solo nel sigillo
+   Foto       in piena luce, mai sotto un velo: un bordo d'oro le stacca dal nero
    Movimento  jo-ha-kyū (parte lento, accelera, si ferma di colpo)
               cut   il taglio di spada          shoji  le porte che scorrono
               roll  il rotolo che si srotola    beat   i colpi del tamburo
+              la luce scorre sull'oro quando una superficie entra in vista
    ========================================================================== */
 
 /* ---------- caratteri (ospitati nel sito, licenza OFL) ---------- */
 @font-face{font-family:"Zen Antique";src:url(../assets/fonts/zen-antique.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Zen Old Mincho";src:url(../assets/fonts/zen-old-mincho-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/fonts/zen-kaku-gothic-new-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/fonts/zen-kaku-gothic-new-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/fonts/zen-kaku-gothic-new-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Yuji Syuku";src:url(../assets/fonts/yuji-syuku-kanji.woff2) format("woff2");font-display:swap}
 
+@font-face{font-family:"Grado";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Liberation Sans"),local("DejaVu Sans");unicode-range:U+B0}
+
 /* ---------- base ---------- */
 :root{
-  --washi:#f4f1e9; --washi-2:#e9e3d5; --sumi:#16130f; --sumi-2:#211c17; --shu:#c4301a; --oro:#cda44c;
-  --ink:#16130f; --ink-2:#4a443b; --ink-3:#6b6356; --line:rgba(22,19,15,.2); --accent:#b52b16;
-  --carta:url(../assets/ui/washi.webp);
+  --lacca:#0f0c08; --lacca-2:#17120a; --oro:#d3a74d; --luce:#f3dc9f; --avorio:#f2e8d3; --nero:#120d07; --shu:#b7331c;
+  --ink:#f2e8d3; --ink-2:#cfc2a6; --ink-3:#a89a7e; --line:rgba(211,167,77,.34); --accent:#dcb462; --segno:#d3a74d; --focus:#f3dc9f; --fondo:#0f0c08;
+  --foglia:url(../assets/ui/foglia.webp);
+  --riflesso:linear-gradient(112deg,rgba(255,246,214,0) 20%,rgba(255,246,214,.5) 39%,rgba(255,246,214,.06) 56%,rgba(96,56,8,.2) 82%,rgba(255,246,214,.16));
+  --borchie:url(../assets/ui/kanagu.svg) 64 stretch;
+  --cornice:linear-gradient(118deg,#a9792c,#f6e6b4 22%,#c9973d 42%,#f1d690 58%,#a5742a 78%,#e6c479) 1;
   --titoli:"Zen Antique","Shippori Mincho","Yu Mincho",Georgia,serif;
   --lettura:"Zen Old Mincho","Shippori Mincho","Yu Mincho",Georgia,serif;
-  --testo:"Zen Kaku Gothic New","Yu Gothic","Hiragino Sans",system-ui,sans-serif;
+  --testo:"Grado","Zen Kaku Gothic New","Yu Gothic","Hiragino Sans",system-ui,sans-serif;
   --pennello:"Yuji Syuku","Yu Mincho","Hiragino Mincho ProN",serif;
   --kime:cubic-bezier(.76,0,.08,1);   /* il colpo: lento, rapidissimo, fermo */
   --ma:cubic-bezier(.2,.65,.2,1);     /* i testi: brevi, senza rimbalzi */
   --pad:clamp(20px,5vw,84px);
   --nav:84px;
+  --giro:118deg; --lx:50%;   /* valori di partenza anche per i browser che non conoscono @property */
 }
-html{color-scheme:only light;background:var(--washi);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav)}
+/* angolo della luce sull'orlo d'oro e sua posizione sulle superfici: registrati, così si possono animare */
+@property --giro{syntax:"<angle>";inherits:true;initial-value:118deg}
+@property --lx{syntax:"<percentage>";inherits:true;initial-value:50%}
+html{color-scheme:only dark;background:var(--lacca);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav)}
 body{margin:0}
 html.no-scroll{overflow:hidden}
-.knk{position:relative;overflow-x:clip;background:var(--washi) var(--carta) 0 0/480px;color:var(--ink);font:400 17px/1.75 var(--testo);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.knk{position:relative;overflow-x:clip;background:var(--lacca);color:var(--ink);font:500 17px/1.72 var(--testo);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :where(.knk) *,:where(.knk) *::before,:where(.knk) *::after{box-sizing:border-box}
-:where(.knk) :is(h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd){margin:0;padding:0;font-weight:400}
+:where(.knk) :is(h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd){margin:0;padding:0;font-weight:500}
 :where(.knk) :is(ul,ol){list-style:none}
 :where(.knk) img{display:block;max-width:100%;height:auto}
 :where(.knk) a{color:inherit;text-decoration:none}
 :where(.knk) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :where(.knk) b{font-weight:700}
-.knk :focus-visible{outline:3px solid var(--shu);outline-offset:4px}
-::selection{background:var(--shu);color:#fff}
-.skip{position:absolute;left:16px;top:-90px;z-index:100;padding:14px 18px;background:var(--shu);color:#fff;font:700 15px/1 system-ui,sans-serif;text-decoration:none}
+.knk :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+::selection{background:var(--oro);color:var(--nero)}
+.skip{position:absolute;left:16px;top:-90px;z-index:100;padding:14px 18px;background:var(--oro);color:var(--nero);font:700 15px/1 system-ui,sans-serif;text-decoration:none}
 .skip:focus{top:16px}
 
 /* ---------- tipografia ---------- */
@@ -66,67 +77,87 @@ html.no-scroll{overflow:hidden}
 
 /* ---------- fondi ---------- */
 .sec{position:relative;padding-block:clamp(84px,10vw,164px)}
-.sec--2{background:var(--washi-2) var(--carta) 0 0/480px}
+.sec--2{--fondo:#17120a;background:linear-gradient(var(--lacca),transparent 190px calc(100% - 190px),var(--lacca)),radial-gradient(70% 46% at 78% 26%,#261d10,transparent),var(--lacca-2)}
 .sec--stretta{padding-block:clamp(56px,6vw,100px)}
 .sec--su{padding-top:0}
-.sumi{--ink:#f1ece0;--ink-2:#c6bdac;--ink-3:#a39a89;--line:rgba(241,236,224,.2);--accent:var(--oro);background:var(--sumi);color:var(--ink)}
-.sumi::before{content:"";position:absolute;inset:0;background:url(../assets/ui/kikko.svg) 50% 0;opacity:.13;pointer-events:none}
+.sumi{background:var(--lacca);color:var(--ink)}
+.sumi::before{content:"";position:absolute;inset:0;background:url(../assets/ui/kikko.svg) 50% 0;opacity:.2;pointer-events:none}
+.sec.sumi::before{-webkit-mask:linear-gradient(transparent,#000 150px calc(100% - 150px),transparent);mask:linear-gradient(transparent,#000 150px calc(100% - 150px),transparent)}
 .sumi > *{position:relative}
+/* foglia d'oro: sopra, il testo torna inchiostro */
+.oro,.fascia,.invito,.via,.trio,.emaki__riga,.nafuda,.filtri,.form{--ink:#120d07;--ink-2:#2a1e0a;--ink-3:#3b2b0e;--line:rgba(18,13,7,.45);--accent:#3a2407;--segno:#120d07;--focus:#120d07;--fondo:#cfa24a;
+  background:var(--riflesso) var(--lx) 0/260% 100% no-repeat,var(--foglia) 0 0/448px;color:var(--ink)}
+.sec.oro::before,.sec.oro::after{content:"";position:absolute;left:0;right:0;height:7px;background:#070503;box-shadow:0 1px 0 var(--oro),0 -1px 0 var(--oro)}
+.sec.oro::before{top:0}.sec.oro::after{bottom:0}
+/* polvere d'oro che si posa verso il basso (maki-bokashi) */
+.polvere::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(420px,46%);background:url(../assets/ui/polvere.webp) 50% 100%/1120px repeat-x;pointer-events:none}
+.polvere > *,.polvere + .sumi > *{position:relative;z-index:1}
+.polvere + .sumi::after{content:"";position:absolute;left:0;right:0;top:0;height:min(420px,40%);background:url(../assets/ui/polvere.webp) calc(50% + 560px) 100%/1120px repeat-x;scale:1 -1;pointer-events:none}
+/* nuvole d'oro dei rotoli dipinti (suyari-gasumi): segnano il passaggio da una scena all'altra */
+.kasumi{--k:.5;--h:clamp(12px,1.35vw,22px);position:absolute;z-index:2;top:calc(var(--h)*-2);right:0;width:min(54vw,980px);height:calc(var(--h)*4);pointer-events:none}
+.kasumi i{position:absolute;right:-14vw;height:calc(var(--h) + 1px);border-radius:99px;background:var(--foglia) 0 0/336px;box-shadow:0 0 0 2px var(--lacca),inset 0 1px 0 rgba(255,246,214,.6);translate:calc((var(--k) - .5)*var(--v)) 0}
+.kasumi i:nth-child(1){width:74%;top:0;--v:13vw}
+.kasumi i:nth-child(2){width:112%;top:var(--h);--v:-18vw}
+.kasumi i:nth-child(3){width:88%;top:calc(var(--h)*2);--v:9vw}
+.kasumi i:nth-child(4){width:52%;top:calc(var(--h)*3);--v:-25vw}
+.kasumi--sx{right:auto;left:0;scale:-1 1}
+@media (max-width:899px){.kasumi{width:66vw}.phero + .sec > .kasumi{top:16px}}
 
 /* ---------- pulsanti e collegamenti ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:58px;padding:4px 30px;background:var(--shu);color:#fff;font-size:16px;font-weight:700;line-height:1.2;isolation:isolate;overflow:hidden}
-.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--sumi);clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%);transition:clip-path .5s var(--kime)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:58px;padding:4px 30px;background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/336px;color:var(--nero);font-size:16px;font-weight:700;line-height:1.2;isolation:isolate;overflow:hidden;transition:color .2s .12s}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--lacca);box-shadow:inset 0 0 0 3px var(--oro);clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%);transition:clip-path .5s var(--kime)}
 .btn:hover::before,.btn:focus-visible::before{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%)}
+.btn:hover,.btn:focus-visible{color:var(--luce)}
 .btn .ico,.more .ico{transition:translate .45s var(--kime)}
 .btn:hover .ico,.more:hover .ico{translate:7px 0}
-.btn--sumi{background:var(--sumi)}
-.btn--sumi::before{background:var(--shu)}
-.btn--carta{background:#fff;color:var(--sumi)}
-.btn--carta::before{background:var(--sumi)}
-.btn--carta:hover,.btn--carta:focus-visible{color:#fff}
+/* sulla foglia d'oro il pulsante è di lacca */
+.btn--lacca{background:var(--lacca);color:var(--luce)}
+.btn--lacca::before{background:var(--avorio);box-shadow:none}
+.btn--lacca:hover,.btn--lacca:focus-visible{color:var(--nero)}
 .btn--sm{min-height:46px;padding:2px 22px;font-size:15px}
 .more{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:16px;font-weight:700}
 .more::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:currentColor;scale:1 1;transform-origin:right;transition:scale .5s var(--kime)}
 .more:hover::after{scale:0 1}
 
 /* ---------- barra di avanzamento ---------- */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:var(--shu);transform-origin:left;scale:var(--prog,0) 1;pointer-events:none}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,#a9792c,#f6e6b4);transform-origin:left;scale:var(--prog,0) 1;pointer-events:none}
 
 /* ---------- navigazione ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:translate .5s var(--kime),background-color .3s,box-shadow .3s}
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--nav);padding-inline:var(--pad);transition:height .4s var(--ma)}
-.nav.is-solid{background:var(--washi) var(--carta) 0 0/480px;box-shadow:0 1px 0 var(--line)}
+.nav.is-solid{background:var(--lacca);box-shadow:0 1px 0 rgba(211,167,77,.62),0 12px 26px -14px #000}
 .nav.is-solid .nav__in{height:68px}
 .nav.is-hidden{translate:0 -102%}
+@media (scripting:none){.nav{position:absolute}}   /* senza JavaScript la barra non segue la pagina e non copre i testi */
 .brand{display:flex;align-items:center;gap:14px;min-height:48px}
 .brand img{width:56px;height:56px;transition:rotate 1s var(--kime)}
 .brand:hover img{rotate:120deg}
 .brand span{font-family:var(--titoli);font-size:21px;letter-spacing:.01em;white-space:nowrap}
 .nav__links{display:flex;align-items:center;gap:clamp(18px,2vw,34px)}
 .nav__links a:not(.btn){position:relative;display:inline-flex;align-items:center;min-height:46px;font-size:15.5px;font-weight:500;white-space:nowrap}
-.nav__links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--shu);scale:0 1;transform-origin:left;transition:scale .4s var(--kime)}
+.nav__links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--oro);scale:0 1;transform-origin:left;transition:scale .4s var(--kime)}
 .nav__links a:not(.btn):hover::after{scale:1 1}
 /* pagina corrente: il punto d'enfasi della scrittura giapponese */
-.nav__links a[aria-current]::before,.menu a[aria-current] b::before{content:"";position:absolute;left:50%;top:2px;width:9px;height:9px;margin-left:-4px;background:var(--shu);border-radius:0 75% 55% 75%;rotate:20deg}
+.nav__links a[aria-current]::before,.menu a[aria-current] b::before{content:"";position:absolute;left:50%;top:2px;width:9px;height:9px;margin-left:-4px;background:var(--oro);border-radius:0 75% 55% 75%;rotate:20deg}
 .burger{display:none;position:relative;width:52px;height:52px;margin-right:-10px}
-.burger i{position:absolute;left:12px;right:12px;height:3px;background:var(--ink);transition:translate .4s var(--kime),rotate .4s var(--kime),background-color .3s}
+.burger i{position:absolute;left:12px;right:12px;height:3px;background:var(--oro);transition:translate .4s var(--kime),rotate .4s var(--kime),background-color .3s}
 .burger i:nth-child(1){top:19px}
 .burger i:nth-child(2){top:30px;left:20px}
 .nav.is-open{background:none;box-shadow:none}
-.nav.is-open .burger i{background:#fff}
+.nav.is-open .burger i{background:var(--luce)}
 .nav.is-open .burger i:nth-child(1){translate:0 5.5px;rotate:45deg}
 .nav.is-open .burger i:nth-child(2){left:12px;translate:0 -5.5px;rotate:-45deg}
 .nav.is-open .brand{visibility:hidden}
-/* menu: due porte scure si chiudono sulla pagina */
-.menu{--ink:#f1ece0;position:fixed;inset:0;z-index:49;visibility:hidden;color:var(--ink);transition:visibility 0s .55s}
+/* menu: due porte di lacca si chiudono sulla pagina */
+.menu{position:fixed;inset:0;z-index:49;visibility:hidden;color:var(--ink);transition:visibility 0s .55s}
 .menu.is-open{visibility:visible;transition:visibility 0s}
-.menu__porta{position:absolute;top:0;bottom:0;width:50.2%;background:var(--sumi);transition:translate .55s var(--kime)}
-.menu__porta::before{content:"";position:absolute;inset:0;background:url(../assets/ui/kikko.svg) 50% 0;opacity:.13}
-.menu__porta--l{left:0;translate:-101% 0;border-right:1px solid #000}
-.menu__porta--r{right:0;translate:101% 0;border-left:1px solid rgba(205,164,76,.35)}
+.menu__porta{position:absolute;top:0;bottom:0;width:50.2%;background:var(--lacca);transition:translate .55s var(--kime)}
+.menu__porta::before{content:"";position:absolute;inset:0;background:url(../assets/ui/kikko.svg) 50% 0;opacity:.2}
+.menu__porta--l{left:0;translate:-101% 0;border-right:1px solid rgba(211,167,77,.2)}
+.menu__porta--r{right:0;translate:101% 0;border-left:1px solid rgba(211,167,77,.2)}
 .menu.is-open .menu__porta{translate:0 0}
 .menu__in{position:relative;display:flex;flex-direction:column;justify-content:center;height:100%;padding:84px var(--pad) 28px;overflow-y:auto}
-.menu__in a{position:relative;display:grid;grid-template-columns:76px 1fr;align-items:center;gap:18px;min-height:clamp(50px,9svh,74px);border-bottom:1px solid rgba(241,236,224,.14);opacity:0;translate:0 18px;transition:opacity .2s,translate .2s}
+.menu__in a{position:relative;display:grid;grid-template-columns:76px 1fr;align-items:center;gap:18px;min-height:clamp(50px,9svh,74px);border-bottom:1px solid rgba(211,167,77,.3);opacity:0;translate:0 18px;transition:opacity .2s,translate .2s}
 .menu__in a:last-child{border-bottom:0}
 .menu__in .ja{font-size:26px;line-height:1;color:var(--oro);text-align:right}
 .menu__in b{position:relative;justify-self:start;font:400 clamp(24px,7vw,36px)/1.1 var(--titoli)}
@@ -140,18 +171,21 @@ html.no-scroll{overflow:hidden}
 }
 
 /* ==========================================================================
-   Home · le porte dipinte (fusuma) che si aprono sulla sala
+   Home · le porte di lacca con il drago d'oro che si aprono sulla sala
    Lo script aggiunge .gate--viva e aggiorna --p (0–1) durante lo scorrimento.
    ========================================================================== */
 .gate{--p:0;position:relative}
 .gate__fronte{position:relative;height:100svh;min-height:600px;overflow:hidden}
 /* architrave (kamoi): le porte scorrono sotto la barra di navigazione */
-.gate__kamoi{position:absolute;top:0;left:0;right:0;z-index:2;height:calc(var(--nav) + 9px);background:var(--washi) var(--carta) 0 0/480px;border-bottom:9px solid #1b1612;box-shadow:0 1px 0 rgba(205,164,76,.45),0 10px 22px -8px rgba(20,12,4,.35)}
-.gate__porta{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:var(--washi) var(--carta) 0 0/480px}
-.gate__porta--l{left:0;box-shadow:inset -8px 0 0 #1b1612,inset -9px 0 0 rgba(205,164,76,.45)}
-.gate__porta--r{right:0;box-shadow:inset 8px 0 0 #1b1612,inset 9px 0 0 rgba(205,164,76,.45);background-position:calc(50vw) 0}
+.gate__kamoi{position:absolute;top:0;left:0;right:0;z-index:2;height:calc(var(--nav) + 9px);background:var(--lacca);border-bottom:9px solid #070503;box-shadow:0 1px 0 rgba(211,167,77,.85),0 14px 30px -6px #000}
+.gate__porta{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:var(--lacca)}
+.gate__porta--l{left:0;box-shadow:inset -8px 0 0 #070503,inset -9px 0 0 rgba(211,167,77,.75)}
+.gate__porta--r{right:0;box-shadow:inset 8px 0 0 #070503,inset 9px 0 0 rgba(211,167,77,.75);background:radial-gradient(90% 70% at 62% 46%,#272010,var(--lacca) 74%)}
+/* borchie dorate agli angoli delle ante */
+.gate__porta::before{content:"";position:absolute;inset:calc(var(--nav) + 11px) 11px 2px 2px;border:clamp(40px,4vw,60px) solid transparent;border-image:var(--borchie)}
+.gate__porta--r::before{inset-inline:11px 2px}
 /* maniglie incassate */
-.gate__porta::after{content:"";position:absolute;top:var(--hy,86%);width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#3a3027,#120f0c 72%);box-shadow:0 0 0 3px #8f7033,0 0 0 4px #4d3a16,inset 0 3px 6px #000}
+.gate__porta::after{content:"";position:absolute;top:var(--hy,86%);width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#2a2117,#050403 72%);box-shadow:0 0 0 4px #c2933f,0 0 0 5px #5b431a,inset 0 3px 6px #000}
 .gate__porta--l::after{right:28px}
 .gate__porta--r::after{left:28px}
 /* il dipinto è uno solo: ogni porta ne mostra la propria metà */
@@ -159,7 +193,10 @@ html.no-scroll{overflow:hidden}
 .gate__porta--r .gate__arte{left:-100%}
 .gate__sole,.gate__drago{position:absolute;left:var(--ax);top:var(--ay)}
 .gate__arte{--dh:min(80svh,54vw);--ax:67.5%;--ay:54%}
-.gate__sole{width:calc(var(--dh)*.68);aspect-ratio:1;translate:-36% -56%}
+/* il sole di foglia d'oro: il drago ci passa davanti e da oro diventa lacca; scorrendo, la luce si sposta */
+.gate__sole{width:calc(var(--dh)*.6523);aspect-ratio:1;border-radius:50%;translate:calc(-50% + var(--dh)*.095) calc(-50% - var(--dh)*.0408);background:var(--riflesso) calc(50% - var(--p)*150% - var(--mx,0)*46%) 0/260% 100%,var(--foglia) 0 0/calc(var(--dh)*.42)}
+/* scaglie di foglia d'oro: le disegna lo script, dietro il testo */
+.scaglie{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .gate__drago{height:var(--dh);width:auto;aspect-ratio:1063/1300;translate:-50% -50%;overflow:visible}
 .gate__testo{position:absolute;inset:0;display:flex;align-items:center;padding-top:calc(var(--nav)*.6);pointer-events:none}
 .gate__testo .wrap > *{pointer-events:auto}
@@ -168,19 +205,22 @@ html.no-scroll{overflow:hidden}
 .gate__testo .label{margin-bottom:clamp(10px,min(1.6vw,2.2svh),24px)}
 .gate__testo .lead{max-width:min(26em,50vw - var(--pad) - 44px);margin-top:clamp(12px,min(2vw,2.8svh),30px)}
 .gate__az{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:clamp(16px,min(2.6vw,3.6svh),40px)}
-.gate__tate{position:absolute;right:var(--pad);top:calc(var(--nav) + 4svh);display:flex;flex-direction:column;align-items:center;gap:18px;font-size:clamp(34px,4vw,62px);line-height:1.1}
+.gate__tate{position:absolute;right:max(var(--pad),76px);top:calc(var(--nav) + 4.6svh);display:flex;flex-direction:column;align-items:center;gap:18px;font-size:clamp(34px,4vw,62px);line-height:1.1}
 .gate__tate > span{display:block}
 .gate__tate .hanko{display:grid}
-.gate__piede{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;color:var(--ink-2)}
+.gate__piede{position:absolute;left:max(var(--pad),76px);right:max(var(--pad),76px);bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;color:var(--ink-2)}
 .cue{display:flex;align-items:center;gap:14px}
 .cue i{position:relative;width:2px;height:40px;overflow:hidden;background:var(--line)}
-.cue i::after{content:"";position:absolute;inset:0;background:var(--shu);translate:0 -101%;animation:cue 2.2s var(--kime) infinite}
+.cue i::after{content:"";position:absolute;inset:0;background:var(--luce);translate:0 -101%;animation:cue 2.2s var(--kime) infinite}
 @media (max-height:700px){.gate__piede{bottom:12px}.cue i{height:28px}}
 @keyframes cue{70%,100%{translate:0 101%}}
-.gate__sala{position:relative;height:min(100svh,900px);overflow:hidden;background:#cfc7b7}
+.gate__sala{position:relative;height:min(100svh,900px);overflow:hidden;background:#1d160c}
 .gate__sala img{position:absolute;left:50%;top:0;width:max(100%,66svh);max-width:none;translate:-50% max(100svh - 100%,44svh - 53%)}
-.gate__targa{position:absolute;left:50%;bottom:clamp(20px,5svh,54px);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(18px,2.6vw,40px);width:min(860px,100% - 2*var(--pad));translate:-50% 0;padding:clamp(20px,2.4vw,34px) clamp(22px,3vw,46px);background:var(--washi) var(--carta) 0 0/480px;box-shadow:0 18px 50px rgba(20,12,4,.28)}
-.gate__targa .ja{writing-mode:vertical-rl;font-size:clamp(46px,5.4vw,84px);line-height:1;color:var(--shu)}
+/* la sala è una foto a tutto schermo: il bordo d'oro la incornicia */
+.gate__sala::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:clamp(5px,.62vw,10px) solid var(--oro);border-image:var(--cornice);box-shadow:inset 0 0 0 1px rgba(10,7,3,.6)}
+.gate__targa{position:absolute;z-index:2;left:50%;bottom:clamp(36px,8svh,84px);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(18px,2.6vw,40px);width:min(860px,100% - 2*var(--pad));translate:-50% 0;padding:clamp(26px,2.8vw,40px) clamp(28px,3.6vw,56px);background:var(--lacca);box-shadow:0 18px 50px rgba(20,12,4,.45)}
+.gate__targa::before{content:"";position:absolute;inset:0;border:clamp(30px,3vw,46px) solid transparent;border-image:var(--borchie)}
+.gate__targa .ja{writing-mode:vertical-rl;font-size:clamp(46px,5.4vw,84px);line-height:1;color:var(--oro)}
 .gate__targa .h2{font-size:clamp(29px,3.6vw,54px)}
 .gate__targa .lead{margin-top:10px;font-size:clamp(17px,1.35vw,21px);line-height:1.45}
 
@@ -203,7 +243,7 @@ html.no-scroll{overflow:hidden}
 .gate--viva.is-aperta .gate__testo{visibility:hidden}
 /* prima le capriate, poi lo sguardo scende sul kamiza */
 .gate--viva .gate__sala img{translate:-50% calc(var(--sguardo)*max(100svh - 100%,44svh - 53%));scale:calc(1.1 - var(--aperta)*.1);transform-origin:50% 40%}
-.gate--viva .gate__sala::after{content:"";position:absolute;inset:0;background:#fffaf0;opacity:calc(.75 - var(--aperta));pointer-events:none}
+.gate--viva .gate__sala::after{content:"";position:absolute;inset:0;background:#ffedc4;opacity:calc(.75 - var(--aperta));pointer-events:none}
 .gate--viva .gate__targa{opacity:var(--targa);translate:-50% calc((1 - var(--targa))*70px)}
 @media (min-width:861px) and (max-width:1040px){
   .gate__az{column-gap:20px}
@@ -216,21 +256,22 @@ html.no-scroll{overflow:hidden}
   .gate__fronte,.gate--viva .gate__perno{min-height:540px}
   .gate__porta--r{display:none}
   .gate__porta--l,.gate__porta--l .gate__arte{width:100%}
-  .gate__porta--l{box-shadow:inset -7px 0 0 #1b1612,inset -8px 0 0 rgba(205,164,76,.45)}
+  .gate__porta--l{box-shadow:inset -6px 0 0 #070503,inset -7px 0 0 rgba(211,167,77,.75);background:radial-gradient(120% 46% at 50% 66%,#272010,var(--lacca) 76%)}
+  .gate__porta::before{display:none}
   .gate__porta{--hy:calc(var(--nav) + 116px + 2.94*var(--fs) + 26vw)}
   .gate__porta--l::after{right:16px;width:30px;height:30px}
   .gate__kamoi{height:calc(var(--nav) + 7px);border-bottom-width:7px}
-  .gate__arte{--dh:min(118vw,74svh);--ax:49%;--ay:calc(var(--nav) + 150px + 2.94*var(--fs) + var(--dh)*.5)}
+  .gate__arte{--dh:min(112vw,66svh);--ax:48.4%;--ay:calc(var(--nav) + 146px + 2.94*var(--fs) + var(--dh)*.5)}
   .gate__testo{display:block;padding:calc(var(--nav) + 28px) 0 0}
   .gate__testo .label{margin-bottom:10px}
   .gate__testo .display{font-size:var(--fs)}
   .gate__testo .lead{max-width:min(24em,82vw);margin-top:12px;font-size:clamp(16px,2.5vw,20px);line-height:1.45}
-  .gate__az{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;margin:0;gap:10px}
-  .gate__az .btn{padding-inline:clamp(16px,5vw,22px);gap:10px;background:var(--sumi)}
-  .gate__az .btn::before{background:var(--shu)}
-  .gate__az .more{min-height:58px;padding-inline:clamp(12px,3.8vw,16px);background:var(--washi)}
+  /* la fascia in basso della porta porta i due pulsanti */
+  .gate__az{position:absolute;left:0;right:0;bottom:0;flex-wrap:nowrap;justify-content:space-between;gap:12px;margin:0;padding:15px var(--pad) 20px;background:var(--lacca);box-shadow:0 -1px 0 rgba(211,167,77,.85),0 -8px 0 #070503,0 -9px 0 rgba(211,167,77,.4)}
+  .gate__az .btn{padding-inline:clamp(16px,5vw,24px);gap:12px}
+  .gate__az .more{min-height:58px;padding-inline:4px}
   .gate__az :is(.btn,.more){font-size:clamp(15px,4.1vw,16px)}
-  .gate__az .more::after{left:14px;right:14px;bottom:14px}
+  .gate__az .more::after{left:4px;right:4px;bottom:14px}
   .gate__az .more .ico{display:none}
   .gate__tate{top:calc(var(--nav) + 26px);right:calc(var(--pad) + 4px);gap:7px;font-size:clamp(24px,7.4vw,40px)}
   .gate__tate .hanko{width:30px;height:30px;margin-top:3px;font-size:19px}
@@ -249,7 +290,8 @@ html.no-scroll{overflow:hidden}
   .gate__testo .label{margin-bottom:4px}
   .gate__testo .display{font-size:var(--fs)}
   .gate__testo .lead{max-width:calc(52vw - var(--pad));margin-top:5px;font-size:15.5px;line-height:1.32}
-  .gate__az{position:static;gap:0 20px;margin-top:9px}
+  .gate__az{position:static;justify-content:flex-start;gap:0 20px;margin-top:9px;padding:0;background:none;box-shadow:none}
+  .gate__porta::before{border-width:34px}
   .gate__az :is(.btn,.more){min-height:46px}
   .gate__az .btn{padding-inline:18px;gap:10px}
   .gate__az .more{padding-inline:0;background:none}
@@ -263,12 +305,12 @@ html.no-scroll{overflow:hidden}
 
 /* il drago si dipinge: tratti larghi scoprono il disegno lungo il corpo */
 .pennello path{fill:none;stroke:#fff;stroke-width:var(--w,230);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-.is-motion .onload .pennello path{animation:traccia var(--D,.9s) var(--T,0s) cubic-bezier(.5,.05,.35,1) backwards}
+.is-motion .onload .pennello path{animation:traccia var(--D,.9s) calc(var(--T,0s) + .14s) cubic-bezier(.5,.05,.35,1) backwards}
 @keyframes traccia{from{stroke-dashoffset:1}}
-.is-motion .onload .pennello rect{animation:rifinisci .5s 1.7s backwards}
+.is-motion .onload .pennello rect{animation:rifinisci .5s 1.84s backwards}
 @keyframes rifinisci{from{opacity:0}}
-.is-motion .onload .gate__sole{animation:sole 1.5s .05s cubic-bezier(.2,.7,.1,1) backwards}
-@keyframes sole{from{opacity:0;translate:-36% -34%}}
+.is-motion .onload .gate__sole{animation:sole 1s cubic-bezier(.62,0,.1,1) backwards}
+@keyframes sole{from{clip-path:circle(0% at 50% 50%);--lx:0%}to{clip-path:circle(51% at 50% 50%)}}
 
 /* ---------- comparsa al caricamento ---------- */
 .is-motion .onload .line > span{animation:sali .9s var(--kime) calc(var(--i,0)*110ms + var(--t0,.1s)) backwards}
@@ -284,14 +326,19 @@ html.no-scroll{overflow:hidden}
    Testata di sezione: kanji a pennello in verticale, etichetta, titolo
    ========================================================================== */
 .testa{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,auto);align-items:end;gap:20px clamp(20px,3vw,52px);margin-bottom:clamp(36px,4.6vw,76px)}
-.testa__ja{writing-mode:vertical-rl;font-family:var(--pennello);font-size:clamp(50px,6vw,96px);line-height:1;color:var(--shu)}
-.sumi .testa__ja{color:var(--oro)}
+.testa__ja{writing-mode:vertical-rl;font-family:var(--pennello);font-size:clamp(50px,6vw,96px);line-height:1;color:var(--segno)}
 .testa .label{margin-bottom:10px}
 .testa > .txt{max-width:38ch}
 .testa > .more{margin-bottom:-4px}
 @media (max-width:820px){
   .testa{grid-template-columns:auto minmax(0,1fr)}
   .testa > :is(.txt,.more){grid-column:1 / -1;justify-self:start}
+}
+
+/* i kanji grandi sono ritagliati nella foglia d'oro */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  :is(.testa__ja,.phero__ja > span,.gate__tate > span,.gate__targa .ja,.capo .ja,.anno__n,.virtu__via .ja,.smarrito__segno .ja > span){background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/336px;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .oro :is(.testa__ja,.capo .ja){background:none;color:var(--segno)}
 }
 
 /* ---------- griglie di testo e foto ---------- */
@@ -308,42 +355,48 @@ html.no-scroll{overflow:hidden}
 .mt{margin-top:clamp(48px,6vw,100px)}
 
 /* ---------- foto ---------- */
-.ph{position:relative;overflow:hidden;background:#d9d1c1}
+.ph{position:relative;overflow:hidden;isolation:isolate;background:#221b10}
+/* l'orlo d'oro: la luce gli gira attorno quando la foto compare e quando ci si passa sopra */
+:is(.ph,.shot)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:var(--orlo,6px) solid var(--oro);border-image:linear-gradient(var(--giro),#a9792c,#f6e6b4 22%,#c9973d 42%,#f1d690 58%,#a5742a 78%,#e6c479) 1;box-shadow:inset 0 0 0 1px rgba(10,7,3,.6)}
+/* sull'oro l'orlo è di lacca, con un filo d'oro */
+.oro .ph::after{border-color:#0a0704;border-image:none;box-shadow:inset 0 0 0 1px #e3bf6f}
+@media (max-width:600px){.ph{--orlo:5px}}
 .ph > img{width:100%;height:100%;object-fit:cover}
 .ph--px > img{position:absolute;left:0;top:-7%;height:114%;translate:0 var(--py,0)}
 .r45{aspect-ratio:4/5}.r34{aspect-ratio:3/4}.r11{aspect-ratio:1}.r43{aspect-ratio:4/3}.r53{aspect-ratio:5/3}.r32{aspect-ratio:3/2}.r169{aspect-ratio:16/9}.r21{aspect-ratio:2/1}
-/* due foto sovrapposte, separate da un bordo di carta */
+/* due foto sovrapposte, separate da un bordo di lacca */
 .gruppo{position:relative;padding:0 16% 14% 0}
-.gruppo > :last-child{position:absolute;right:0;bottom:0;width:46%;box-shadow:0 0 0 10px var(--washi)}
-.sec--2 .gruppo > :last-child{box-shadow:0 0 0 10px var(--washi-2)}
+.gruppo > :last-child{position:absolute;right:0;bottom:0;width:46%;box-shadow:0 0 0 10px var(--fondo)}
 /* due foto affiancate alla stessa altezza */
 .affianco{display:grid;gap:clamp(12px,1.2vw,18px)}
 @media (min-width:900px){.affianco{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.affianco > :last-child{aspect-ratio:auto}.affianco > :last-child > img{position:absolute;inset:0}}
 @media (max-width:899px){.affianco > :last-child{aspect-ratio:1}}
-/* cartiglio: il titolo delle stampe ukiyo-e, sulla foto ma sempre leggibile */
-.cart{position:absolute;top:0;right:clamp(14px,1.8vw,26px);z-index:2;writing-mode:vertical-rl;padding:18px 11px 16px;background:var(--washi);color:var(--sumi);font-family:var(--pennello);font-size:clamp(26px,2.3vw,36px);line-height:1;box-shadow:inset 0 0 0 1px var(--washi),inset 0 0 0 2px rgba(22,19,15,.55)}
+/* cartiglio di lacca: il titolo delle stampe ukiyo-e, sulla foto ma sempre leggibile */
+.cart{position:absolute;top:0;right:clamp(14px,1.8vw,26px);z-index:2;writing-mode:vertical-rl;padding:18px 11px 16px;background:var(--lacca);color:var(--oro);font-family:var(--pennello);font-size:clamp(26px,2.3vw,36px);line-height:1;box-shadow:inset 0 0 0 2px var(--lacca),inset 0 0 0 3px rgba(211,167,77,.8)}
 
-/* ---------- le Vie: un paravento (byōbu) a tre ante che si distende ----------
+/* ---------- le Vie: un paravento in foglia d'oro (kin-byōbu) a tre ante che si distende ----------
    --ap 0 piegato, 1 aperto; lo aggiorna lo script */
 .byobu{--ap:1;--ang:calc((1 - var(--ap))*46deg);display:flex;perspective:2200px;perspective-origin:50% 40%}
-.via{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:var(--washi) var(--carta) 0 0/480px;box-shadow:inset 0 0 0 7px #1b1612,inset 0 0 0 8px rgba(205,164,76,.55);padding:7px}
+.via{--lx:50%;transition:--lx 1.1s var(--ma);position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:12px;box-shadow:inset 0 0 0 10px #0a0704,inset 0 0 0 12px #e3bf6f}
+.via::before,.form::before{content:"";position:absolute;inset:0;z-index:3;border:clamp(34px,3vw,46px) solid transparent;border-image:var(--borchie);pointer-events:none}
 .via::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,12,4,.62),rgba(20,12,4,.06));opacity:calc(1 - var(--ap))}
+.via:hover{--lx:22%}
 .via:nth-child(1){transform:translateX(calc((1 - cos(var(--ang)))*100%)) rotateY(var(--ang))}
 .via:nth-child(2){transform:rotateY(calc(var(--ang)*-1))}
 .via:nth-child(2)::after{scale:-1 1}
 .via:nth-child(3){transform:translateX(calc((1 - cos(var(--ang)))*-100%)) rotateY(var(--ang))}
-.via__ph{position:relative;display:block;height:clamp(300px,36vw,520px);overflow:hidden}
+.via__ph{position:relative;display:block;height:clamp(300px,36vw,520px);overflow:hidden;border-bottom:7px solid #0a0704;box-shadow:0 2px 0 #e3bf6f}
 .via__ph img{width:100%;height:100%;object-fit:cover;transition:scale .9s var(--kime)}
 .via:hover .via__ph img{scale:1.06}
 .via__in{position:relative;display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,36px) clamp(20px,2.2vw,36px) clamp(20px,2vw,30px)}
-.via__n{position:absolute;right:clamp(18px,2vw,32px);top:clamp(20px,2vw,32px);font:34px/1 var(--pennello);color:var(--shu)}
+.via__n{position:absolute;right:clamp(18px,2vw,32px);top:clamp(20px,2vw,32px);font:34px/1 var(--pennello);color:var(--segno)}
 .via__t{padding-right:48px;font-family:var(--titoli);font-size:clamp(28px,2.7vw,42px);line-height:1.04;letter-spacing:-.012em}
 /* i rombi separano le voci; quello a inizio riga resta fuori dal ritaglio */
 .via__voci{display:flex;flex-wrap:wrap;row-gap:2px;margin:12px 0 0 -26px;font-weight:700;font-size:15px;clip-path:inset(0 0 0 26px)}
 .via__voci span{position:relative;padding-left:26px}
-.via__voci span::before{content:"";position:absolute;left:11px;top:50%;width:5px;height:5px;margin-top:-2px;background:var(--shu);rotate:45deg}
-.via__txt{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:auto;padding-top:16px;color:var(--ink-2)}
-.via__txt .ico{width:28px;height:28px;color:var(--shu);transition:translate .45s var(--kime)}
+.via__voci span::before{content:"";position:absolute;left:11px;top:50%;width:5px;height:5px;margin-top:-2px;background:var(--segno);rotate:45deg}
+.via__txt{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:auto;padding-top:16px;font-weight:500;color:var(--ink-2)}
+.via__txt .ico{width:28px;height:28px;color:var(--segno);transition:translate .45s var(--kime)}
 .via:hover .via__txt .ico{translate:8px 0}
 @media (max-width:900px){
   .byobu{flex-direction:column;gap:22px;perspective:none}
@@ -352,13 +405,13 @@ html.no-scroll{overflow:hidden}
   .via__ph{height:auto;aspect-ratio:5/4}
 }
 
-/* ---------- fascia vermiglia: i valori scorrono con la pagina ---------- */
-.fascia{position:relative;overflow:hidden;background:var(--shu);color:#fff;padding-block:clamp(20px,2.6vw,40px)}
-.fascia::before,.fascia::after,.foot::before{content:"";position:absolute;left:0;right:0;height:10px;background:url(../assets/ui/hishinui.svg) 50% 50%/20px 10px repeat-x}
+/* ---------- fascia in foglia d'oro: i valori scorrono con la pagina ---------- */
+.fascia{position:relative;overflow:hidden;padding-block:clamp(20px,2.6vw,40px)}
+.fascia::before,.fascia::after,.foot::before{content:"";position:absolute;left:0;right:0;height:10px;background:url(../assets/ui/hishinui-nero.svg) 50% 50%/20px 10px repeat-x}
 .fascia::before{top:7px}.fascia::after{bottom:7px}
 .fascia__riga{display:flex;width:max-content;translate:calc(var(--v,.5)*-46%) 0}
 .fascia__set{display:flex;align-items:center;gap:clamp(24px,3.4vw,56px);padding-right:clamp(24px,3.4vw,56px);font-family:var(--titoli);font-size:clamp(44px,7.2vw,112px);line-height:1.24;letter-spacing:-.02em;white-space:nowrap}
-.fascia__set i{flex:none;width:.2em;height:.2em;background:#fff;rotate:45deg}
+.fascia__set i{flex:none;width:.2em;height:.2em;background:var(--segno);rotate:45deg}
 
 /* ---------- Bushidō interattivo ---------- */
 .bushido{display:grid;gap:clamp(36px,5vw,96px);align-items:center}
@@ -398,16 +451,17 @@ html.no-scroll{overflow:hidden}
 .virtue__d > span > span{display:block;padding:8px 0 6px;max-width:44ch;line-height:1.6;color:var(--ink-2)}
 .virtue.is-active .virtue__d{grid-template-rows:1fr}
 
-/* ---------- citazione: un rotolo appeso davanti al giardino ---------- */
+/* ---------- citazione: un rotolo di carta nera scritto in oro (konshi kindei), davanti al giardino ---------- */
 .cita{position:relative;padding-block:0;display:grid}
 .cita__ph{position:relative;overflow:hidden;min-height:clamp(560px,58vw,860px);grid-area:1/1}
+.cita__ph::after{content:"";position:absolute;inset:0;pointer-events:none;border:solid var(--oro);border-width:8px 0;border-image:linear-gradient(100deg,#a9792c,#f6e6b4 24%,#c9973d 44%,#f1d690 62%,#a5742a 82%,#e6c479) 1}
 .cita__ph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;translate:0 var(--py,0)}
 .kake{position:relative}
 .cita .kake{grid-area:1/1;z-index:1;justify-self:end;align-self:start;width:min(600px,44vw);margin-right:var(--pad)}
-.kake__in{padding:clamp(40px,4vw,68px) clamp(28px,3.4vw,58px) clamp(44px,4.4vw,74px);background:var(--washi) var(--carta) 0 0/480px;border-inline:clamp(12px,1.3vw,20px) solid var(--sumi-2);box-shadow:inset 1px 0 0 rgba(205,164,76,.6),inset -1px 0 0 rgba(205,164,76,.6)}
+.kake__in{padding:clamp(40px,4vw,68px) clamp(28px,3.4vw,58px) clamp(44px,4.4vw,74px);background:#120e08;border-inline:clamp(13px,1.4vw,22px) solid var(--oro);border-image:var(--foglia) 112 round;box-shadow:inset 0 0 0 1px rgba(227,191,111,.5),0 24px 60px -12px rgba(10,6,2,.55)}
 .cita .kake__in{padding-top:clamp(70px,8vw,130px)}
-.cita blockquote{font-family:var(--titoli);font-size:clamp(23px,2.05vw,33px);line-height:1.36;letter-spacing:-.005em;text-wrap:pretty}
-.kake__asta{position:absolute;left:-14px;right:-14px;top:100%;height:18px;background:linear-gradient(#4a372a,#1d1510 60%,#3a2a1f);box-shadow:0 12px 24px rgba(20,12,4,.35)}
+.cita blockquote{font-family:var(--titoli);font-size:clamp(23px,2.05vw,33px);line-height:1.36;letter-spacing:-.005em;text-wrap:pretty;color:var(--luce)}
+.kake__asta{position:absolute;left:-14px;right:-14px;top:100%;height:18px;background:linear-gradient(#40311b,#0a0704 60%,#2c2110);box-shadow:0 12px 24px rgba(10,6,2,.5)}
 .kake__asta::before,.kake__asta::after{content:"";position:absolute;top:-3px;width:16px;height:24px;background:linear-gradient(#e6cf94,#a57f33 55%,#d9b866)}
 .kake__asta::before{left:-8px}.kake__asta::after{right:-8px}
 .firma{display:flex;align-items:center;gap:16px;margin-top:30px;font-size:15px;line-height:1.4;color:var(--ink-2)}
@@ -438,42 +492,44 @@ html.no-scroll{overflow:hidden}
 .emaki__vista{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:var(--pad);cursor:grab}
 .emaki__vista::-webkit-scrollbar{display:none}
 .emaki__vista.is-presa{cursor:grabbing;scroll-behavior:auto;user-select:none}
-.emaki__riga{display:flex;gap:clamp(10px,1vw,16px);width:max-content;padding:clamp(20px,2vw,30px) var(--pad);background:linear-gradient(var(--sumi-2),var(--sumi-2)) 0 0/100% 10px no-repeat,linear-gradient(var(--sumi-2),var(--sumi-2)) 0 100%/100% 10px no-repeat,linear-gradient(var(--oro),var(--oro)) 0 11px/100% 1px no-repeat,linear-gradient(var(--oro),var(--oro)) 0 calc(100% - 11px)/100% 1px no-repeat}
-.emaki__riga img{flex:none;height:clamp(300px,34vw,500px);width:auto;max-width:none;pointer-events:none;user-select:none}
+.emaki__riga{display:flex;gap:clamp(12px,1.1vw,18px);width:max-content;padding:clamp(18px,1.9vw,30px) var(--pad);border-block:10px solid #0a0704;background:repeating-linear-gradient(112deg,rgba(255,246,214,0) 0 190px,rgba(255,246,214,.46) 380px,rgba(255,246,214,0) 560px 860px),var(--foglia) 0 0/448px}
+.emaki__riga img{flex:none;border:4px solid #0a0704;height:clamp(300px,34vw,500px);width:auto;max-width:none;pointer-events:none;user-select:none}
 .emaki__com{display:flex;align-items:center;gap:18px;margin-top:22px}
 .emaki__bar{position:relative;flex:1;height:2px;background:var(--line)}
-.emaki__bar i{position:absolute;left:0;top:-3px;width:72px;height:8px;background:var(--shu);translate:var(--x,0) 0}
-.tasto{display:grid;place-items:center;width:52px;height:52px;background:var(--sumi);color:#fff;transition:background-color .25s}
-.tasto:hover{background:var(--shu)}
+.emaki__bar i{position:absolute;left:0;top:-3px;width:72px;height:8px;background:var(--oro);translate:var(--x,0) 0}
+.tasto{display:grid;place-items:center;width:52px;height:52px;background:var(--oro);color:var(--nero);transition:background-color .25s}
+.tasto:hover{background:var(--luce)}
 
-/* ---------- invito finale: foto e campo vermiglio ---------- */
-.invito{position:relative;display:grid;background:var(--shu);color:#fff;overflow:hidden}
-.invito__ph{position:relative;overflow:hidden;aspect-ratio:5/4}
+/* ---------- invito finale: foto e campo in foglia d'oro ---------- */
+.invito{position:relative;display:grid;overflow:hidden;border-top:8px solid #070503;box-shadow:0 -1px 0 var(--oro)}
+.invito__ph{position:relative;overflow:hidden;aspect-ratio:5/4;border-bottom:9px solid #070503}
+.invito__ph::after{content:"";position:absolute;inset:0;pointer-events:none;border:6px solid var(--oro);border-image:var(--cornice);box-shadow:inset 0 0 0 1px rgba(10,7,3,.6)}
 .invito__ph img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;translate:0 var(--py,0)}
 .invito__in{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:clamp(48px,6vw,110px) var(--pad)}
-.invito__in .label{color:#fff}
 .invito__in .lead{max-width:26em}
 .invito__az{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:14px}
-.invito__ja{position:absolute;right:clamp(14px,3vw,54px);top:clamp(26px,3vw,50px);writing-mode:vertical-rl;font-family:var(--pennello);font-size:clamp(70px,9.2vw,158px);line-height:1;color:#fff;opacity:.17;pointer-events:none}
+.invito__ja{position:absolute;right:clamp(14px,3vw,54px);top:clamp(26px,3vw,50px);writing-mode:vertical-rl;font-family:var(--pennello);font-size:clamp(70px,9.2vw,158px);line-height:1;color:var(--nero);opacity:.13;pointer-events:none}
 @media (max-width:899px){.invito__ja{writing-mode:horizontal-tb;top:26px;font-size:62px}}
-.invito .btn::before{background:var(--sumi)}
 @media (min-width:900px){
   .invito{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(82svh,760px)}
-  .invito__ph{aspect-ratio:auto}
+  .invito__ph{aspect-ratio:auto;border-bottom:0;border-right:10px solid #070503}
   .invito__in{justify-content:flex-end;padding-left:clamp(40px,5.4vw,96px)}
   .invito .display{font-size:clamp(50px,6vw,98px)}
 }
 
 /* ==========================================================================
-   Pagine interne · testata: carta con il kanji a pennello, foto in piena luce
+   Pagine interne · testata: lacca con il kanji in foglia d'oro, foto in piena luce
    ========================================================================== */
-.phero{position:relative;display:grid;padding-top:var(--nav);background:var(--washi) var(--carta) 0 0/480px}
-.phero::before{content:"";position:absolute;top:var(--nav);left:0;right:0;z-index:5;height:7px;background:#1b1612;box-shadow:0 1px 0 rgba(205,164,76,.45)}
-.phero__foto{position:relative;height:54svh;min-height:320px;overflow:hidden;background:#d9d1c1}
+.phero{position:relative;display:grid;padding-top:var(--nav);background:linear-gradient(transparent 62%,#1f180c 84%,var(--lacca)),var(--lacca)}
+.phero::before{content:"";position:absolute;top:var(--nav);left:0;right:0;z-index:5;height:7px;background:#070503;box-shadow:0 1px 0 rgba(211,167,77,.85)}
+.phero__foto{position:relative;height:54svh;min-height:320px;overflow:hidden;background:#1d160c}
+/* il montante in foglia d'oro fra la foto e il testo */
+.phero__foto::after{content:"";position:absolute;inset:auto 0 0;z-index:4;height:11px;background:var(--foglia) 0 0/66px;border-top:2px solid #070503}
+.phero__foto::before{content:"";position:absolute;inset:8px 0 11px;z-index:4;pointer-events:none;border:5px solid var(--oro);border-bottom-width:0;border-image:var(--cornice);box-shadow:inset 0 0 0 1px rgba(10,7,3,.6)}
 .phero__foto > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fuoco,50% 50%)}
 .phero__carta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px;padding:30px var(--pad) 6px}
 .phero--su .phero__carta{padding-bottom:44px}
-.phero__ja{display:flex;flex-direction:column;align-items:center;gap:.05em;font-size:clamp(58px,17.5vw,130px);line-height:1;color:var(--shu)}
+.phero__ja{display:flex;flex-direction:column;align-items:center;gap:.05em;font-size:clamp(58px,17.5vw,130px);line-height:1;color:var(--oro)}
 .phero__ja > span{display:block}
 .phero__ja--3{font-size:clamp(46px,14vw,110px)}
 .phero .display{font-size:clamp(46px,12.6vw,92px)}
@@ -481,11 +537,14 @@ html.no-scroll{overflow:hidden}
 .crumb{display:flex;gap:7px;margin-bottom:clamp(10px,1.4vw,20px);font-size:15px;color:var(--ink-3)}
 .crumb a{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media (min-width:900px){
-  .phero{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);min-height:min(100svh,1040px)}
+  .phero{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);min-height:min(100svh,1040px);background:radial-gradient(38% 54% at 22% 66%,#251d0f,transparent),var(--lacca)}
   .phero::before{height:9px}
   .phero__foto{order:2;height:auto}
+  .phero__foto::after{inset:0 auto 0 0;width:15px;height:auto;background-size:78px;border-top:0;border-inline:2px solid #070503}
+  .phero__foto::before{inset:10px 0 0 15px;border-width:6px 6px 6px 0}
+  .phero__carta::before{content:"";position:absolute;inset:11px 2px 2px;border:clamp(40px,4vw,60px) solid transparent;border-image:var(--borchie);pointer-events:none}
   .phero .phero__carta{display:flex;padding:60px clamp(22px,3vw,52px) clamp(40px,8svh,86px) var(--pad)}
-  .phero__ja{position:absolute;top:clamp(34px,6svh,62px);right:clamp(22px,3vw,52px);font-size:clamp(96px,min(12.4vw,21svh),212px)}
+  .phero__ja{position:absolute;top:clamp(44px,7svh,74px);right:clamp(56px,5.2vw,84px);font-size:clamp(96px,min(12.4vw,21svh),212px)}
   .phero__ja--3{font-size:clamp(84px,min(10.4vw,16svh),176px)}
   .phero .display{font-size:clamp(50px,min(7vw,13svh),116px)}
 }
@@ -493,6 +552,8 @@ html.no-scroll{overflow:hidden}
 @media (max-height:499px) and (min-width:560px){
   .phero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:max(100svh,340px)}
   .phero__foto{order:2;height:auto;min-height:0}
+  .phero__foto::after{inset:0 auto 0 0;width:11px;height:auto;border-top:0;border-inline:2px solid #070503}
+  .phero__foto::before{inset:8px 0 0 11px;border-width:5px 5px 5px 0}
   .phero .phero__carta{display:flex;align-items:flex-end;padding:26px 18px 26px var(--pad)}
   .phero__ja{position:absolute;top:24px;right:18px;font-size:min(15svh,60px)}
   .phero__ja--3{font-size:min(12.5svh,50px)}
@@ -501,25 +562,25 @@ html.no-scroll{overflow:hidden}
   .crumb{margin-bottom:6px}
 }
 
-/* Il Dojo: pannelli shoji che si aprono sulla sala; i bordi restano in vista */
+/* Il Dojo: ante di foglia d'oro con la griglia di lacca si aprono sulla sala; i bordi restano in vista */
 .shoji i{position:absolute;top:0;bottom:0;z-index:2;width:50.3%;background:
-  linear-gradient(90deg,#2a211a 9px,transparent 9px calc(100% - 9px),#2a211a calc(100% - 9px)),
-  repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#43352a calc(25% - 2px) 25%),
-  repeating-linear-gradient(0deg,transparent 0 calc(12.5% - 2px),#43352a calc(12.5% - 2px) 12.5%),
-  linear-gradient(100deg,#fdfaf2,#f0e7d3)}
+  linear-gradient(90deg,#0a0704 10px,transparent 10px calc(100% - 10px),#0a0704 calc(100% - 10px)),
+  repeating-linear-gradient(90deg,transparent 0 calc(25% - 3px),#0a0704 calc(25% - 3px) 25%),
+  repeating-linear-gradient(0deg,transparent 0 calc(12.5% - 3px),#0a0704 calc(12.5% - 3px) 12.5%),
+  var(--riflesso),var(--foglia) 0 0/336px}
 .shoji i:first-child{left:0;translate:-86% 0;box-shadow:6px 0 18px rgba(20,12,4,.35)}
 .shoji i:last-child{right:0;translate:86% 0;box-shadow:-6px 0 18px rgba(20,12,4,.35)}
 .is-motion .onload .shoji i{animation:chiuso 1.25s .4s var(--kime) backwards}
 .is-motion .onload .shoji ~ .luce{animation:luce 1.7s .5s ease-out}
-.luce{position:absolute;inset:0;z-index:1;background:#fffaf0;opacity:0}
+.luce{position:absolute;inset:0;z-index:1;background:#ffedc4;opacity:0}
 @keyframes chiuso{from{translate:0 0}}
 @keyframes luce{from{opacity:.85}}
 
 /* Via Marziale: la lama, un istante di silenzio, poi le due metà si separano lungo il taglio */
-.taglio i{position:absolute;inset:-1px;z-index:2;visibility:hidden;background:var(--sumi) url(../assets/ui/kikko.svg) 50% 0;background-blend-mode:soft-light}
+.taglio i{position:absolute;inset:-1px;z-index:2;visibility:hidden;background:linear-gradient(rgba(15,12,8,.66),rgba(15,12,8,.66)),url(../assets/ui/kikko.svg) 50% 0,var(--lacca)}
 .taglio i:nth-child(1){clip-path:polygon(0 0,100% 0,0 100%)}
 .taglio i:nth-child(2){clip-path:polygon(100% 0,100% 100%,0 100%)}
-.taglio b{position:absolute;inset:0;z-index:3;visibility:hidden;background:#fff;clip-path:polygon(calc(100% - 5px) 0,100% 0,100% 5px,5px 100%,0 100%,0 calc(100% - 5px))}
+.taglio b{position:absolute;inset:0;z-index:3;visibility:hidden;background:linear-gradient(225deg,#fff6d8,#e9c469 50%,#fff6d8);clip-path:polygon(calc(100% - 5px) 0,100% 0,100% 5px,5px 100%,0 100%,0 calc(100% - 5px))}
 .is-motion .onload .taglio i{animation:cade1 1.5s .1s both}
 .is-motion .onload .taglio i:nth-child(2){animation-name:cade2}
 .is-motion .onload .taglio b{animation:lama 1s .1s both}
@@ -530,7 +591,7 @@ html.no-scroll{overflow:hidden}
 @keyframes cade2{0%,46%{visibility:visible;translate:0 0;animation-timing-function:cubic-bezier(.2,.7,.3,1)}60%{visibility:visible;translate:1.6% -1.6%;animation-timing-function:cubic-bezier(.8,0,.2,1)}100%{visibility:visible;translate:54% 51%}}
 
 /* Taiko: tre colpi; la foto sobbalza e l'onda parte dalla pelle del tamburo */
-.colpi i{position:absolute;left:var(--bx,68%);top:var(--by,72%);z-index:2;width:16%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;translate:-50% -50%;opacity:0}
+.colpi i{position:absolute;left:var(--bx,68%);top:var(--by,72%);z-index:2;width:16%;aspect-ratio:1;border:2px solid #f6e1a4;border-radius:50%;translate:-50% -50%;opacity:0}
 .is-motion .onload .colpi i{animation:onda 1.3s calc(var(--i,0)*430ms - 80ms) cubic-bezier(.05,.55,.3,1)}
 @keyframes onda{0%{scale:.3;opacity:1;border-width:9px}100%{scale:7.5;opacity:0;border-width:1px}}
 .is-motion .onload .colpi ~ img{animation:colpo 1.75s .32s backwards linear}
@@ -541,26 +602,28 @@ html.no-scroll{overflow:hidden}
 @keyframes sorge{from{clip-path:circle(0% at 52% 57%)}to{clip-path:circle(125% at 52% 57%)}}
 @keyframes respiro{to{scale:1.05}}
 
-/* Eventi: il telo rosso e bianco delle feste (kōhaku-maku) si alza */
+/* Eventi: il sipario a strisce del teatro kabuki (jōshiki-maku) viene tirato da un lato e resta raccolto */
 .sipario{position:absolute;inset:0;z-index:2;display:flex}
-.sipario i{flex:1;translate:0 -93%;background:linear-gradient(90deg,rgba(60,20,0,.24),transparent 34% 62%,rgba(60,20,0,.14)),#fbf6ea}
-.sipario i:nth-child(odd){background:linear-gradient(90deg,rgba(60,0,0,.3),transparent 34% 62%,rgba(60,0,0,.2)),#c4301a}
-.is-motion .onload .sipario i{animation:alza 1.05s calc(var(--n,0)*70ms + .3s) cubic-bezier(.7,0,.15,1) backwards}
-@keyframes alza{from{translate:0 0}}
+.sipario i{flex:1;transform-origin:0 50%;translate:calc(var(--n)*-94.5%) 0;scale:.055 1;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 32% 64%,rgba(0,0,0,.34)),#14100a}
+.sipario i:nth-child(3n+2){background:linear-gradient(90deg,rgba(60,32,0,.55),transparent 32% 64%,rgba(60,32,0,.4)),var(--foglia) 0 0/336px}
+.sipario i:nth-child(3n){background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 32% 64%,rgba(0,0,0,.3)),#5d3c12}
+.is-motion .onload .sipario i{animation:tira 1.5s calc((8 - var(--n))*20ms + .35s) cubic-bezier(.7,0,.15,1) backwards}
+@keyframes tira{from{translate:0 0;scale:1.01 1}}
 
 /* Galleria: la foto si srotola da destra a sinistra, come si legge un emaki */
-.asta{position:absolute;top:-6px;bottom:-6px;left:0;z-index:3;width:20px;background:linear-gradient(90deg,#1d1510,#5a4433 45%,#1d1510);box-shadow:0 0 22px rgba(20,12,4,.5)}
+.asta{position:absolute;top:-6px;bottom:-6px;left:0;z-index:3;width:20px;background:linear-gradient(90deg,#0a0704,#4d3b1c 45%,#0a0704);box-shadow:0 0 22px rgba(10,6,2,.6)}
 .asta::before,.asta::after{content:"";position:absolute;left:-4px;right:-4px;height:26px;background:linear-gradient(90deg,#a57f33,#ecd59a 45%,#a57f33)}
 .asta::before{top:0}.asta::after{bottom:0}
 .is-motion .onload .asta{animation:asta 1.5s .15s cubic-bezier(.5,0,.15,1) backwards}
 .is-motion .onload .srotola{animation:srotola 1.5s .15s cubic-bezier(.5,0,.15,1) backwards}
 @keyframes asta{from{left:calc(100% - 20px)}}
+.phero__foto:has(> .asta){background:var(--riflesso),var(--foglia) 0 0/336px}
 @keyframes srotola{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 
 /* Contatti: le tende dell'ingresso (noren) con lo stemma del Dojo */
 .noren{position:absolute;top:7px;left:0;right:0;z-index:2;display:flex;gap:5px;height:min(34%,250px);padding:0 4%;perspective:900px}
-.noren::before{content:"";position:absolute;left:0;right:0;top:10px;height:9px;background:linear-gradient(#5a4433,#1d1510)}
-.noren i{position:relative;flex:1;transform-origin:50% 0;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 30% 70%,rgba(0,0,0,.3)),#1a1713;box-shadow:0 8px 18px rgba(0,0,0,.35);overflow:hidden}
+.noren::before{content:"";position:absolute;left:0;right:0;top:10px;height:9px;background:linear-gradient(#c99f4d,#6d4a17)}
+.noren i{position:relative;flex:1;transform-origin:50% 0;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 30% 70%,rgba(0,0,0,.3)),#15110b;border-bottom:4px solid #c2933f;box-shadow:0 8px 18px rgba(0,0,0,.35);overflow:hidden}
 .noren i::after{content:"";position:absolute;top:50%;width:min(17vw,150px);aspect-ratio:1;background:url(../assets/img/logo-oro.webp) 50%/100%;translate:-50% -46%}
 .noren i:nth-child(2)::after{left:calc(100% + 2.5px)}.noren i:nth-child(3)::after{left:-2.5px}
 .noren i:nth-child(1)::after,.noren i:nth-child(4)::after{display:none}
@@ -570,7 +633,7 @@ html.no-scroll{overflow:hidden}
 
 /* 404 */
 .smarrito{display:grid;place-items:center;min-height:100svh;padding:calc(var(--nav) + 40px) var(--pad) 60px;text-align:center}
-.smarrito__segno{position:relative;display:grid;place-items:center;width:min(66vw,46svh,430px);aspect-ratio:1;margin:0 auto 34px;color:var(--shu)}
+.smarrito__segno{position:relative;display:grid;place-items:center;width:min(66vw,46svh,430px);aspect-ratio:1;margin:0 auto 34px;color:var(--oro)}
 .smarrito__segno .enso{position:absolute;inset:0;width:100%;height:100%;--T0:.2s;--D:1.3s}
 .smarrito__segno .ja{font-size:min(30vw,21svh,196px);line-height:1;color:var(--ink)}
 .smarrito .display{font-size:clamp(38px,6vw,84px)}
@@ -593,34 +656,36 @@ html.no-scroll{overflow:hidden}
 .tatami > *{position:relative}
 .tatami .o{grid-column:span 2;aspect-ratio:8/5}
 .tatami .v{aspect-ratio:3/5}
-.tatami > *::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:0 solid #1b1612}
-.tatami .o::after{border-width:7px 0}
-.tatami .v::after{border-width:0 7px}
+/* gli orli lunghi delle stuoie sono di broccato d'oro */
+.tatami .o::after{border-width:9px 3px}
+.tatami .v::after{border-width:3px 9px}
 .tatami--tre{margin-top:10px}
 @media (min-width:900px){
   .tatami{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:4/3.06}
   .tatami :is(.o,.v){aspect-ratio:auto}
-  .tatami .o::after{border-width:10px 0}.tatami .v::after{border-width:0 10px}
+  .tatami .o::after{border-width:12px 4px}.tatami .v::after{border-width:4px 12px}
   .t1{grid-area:1/1/2/3}.t2{grid-area:1/3/2/5}.t3{grid-area:2/1/4/2}.t4{grid-area:2/2/3/4}.t5{grid-area:3/2/4/4}.t6{grid-area:2/4/4/5}
   .tatami--tre{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;aspect-ratio:auto}
   .tatami--tre .v{aspect-ratio:3/4}
 }
-@media (max-width:899px){.tatami--tre > :last-child{grid-column:span 2;aspect-ratio:8/7}.tatami--tre > :last-child::after{border-width:7px 0}}
+@media (max-width:899px){.tatami--tre > :last-child{grid-column:span 2;aspect-ratio:8/7}.tatami--tre > :last-child::after{border-width:9px 3px}}
 /* il ritratto del Maestro come rotolo appeso (kakejiku) */
 .kake--foto{width:100%;max-width:520px;margin-inline:auto;padding-top:54px}
 .kake--foto .kake__in{padding:clamp(34px,3.4vw,54px) clamp(16px,1.6vw,26px);border-inline-width:clamp(16px,1.8vw,28px)}
 .kake--foto .ph{aspect-ratio:4/5}
-.kake__filo{position:absolute;left:50%;top:0;width:44%;height:56px;translate:-50% 0;fill:none;stroke:#3a2b20;stroke-width:2;overflow:visible}
-.kake__testa{position:absolute;left:-8px;right:-8px;top:46px;z-index:2;height:12px;background:linear-gradient(#4a372a,#1d1510)}
-.kake--foto .hanko{position:absolute;right:16px;bottom:12px}
-/* targhette di legno con i nomi, come sulla parete del Dojo (nafudakake) */
+.kake__filo{position:absolute;left:50%;top:0;width:44%;height:56px;translate:-50% 0;fill:none;stroke:var(--segno);stroke-width:2;overflow:visible}
+.kake__testa{position:absolute;left:-8px;right:-8px;top:46px;z-index:2;height:12px;background:linear-gradient(#40311b,#0a0704)}
+.kake--foto .hanko{position:absolute;right:18px;bottom:16px;z-index:3}
+/* sulla parete d'oro il rotolo ha la montatura di broccato nero */
+.oro .kake__in{border-image:none;border-color:#0a0704;box-shadow:inset 0 0 0 1px rgba(227,191,111,.7),0 26px 50px -16px rgba(40,22,2,.75)}
+.oro .kake .ph::after{border-color:var(--oro);border-image:var(--cornice)}
+/* le targhette con i nomi appese alla parete (nafudakake), in foglia d'oro come le insegne d'onore */
 .staff{display:grid;gap:clamp(54px,6vw,96px) clamp(30px,4.6vw,84px)}
 @media (min-width:1000px){.staff{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .persona{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(20px,2.4vw,40px);padding-top:46px}
-.persona::before{content:"";position:absolute;top:0;left:0;right:0;height:13px;background:linear-gradient(#54402f,#241a12);box-shadow:0 5px 10px -3px rgba(20,12,4,.35)}
+.persona::before{content:"";position:absolute;top:0;left:0;right:0;height:13px;background:linear-gradient(#3c2e18,#0a0704);box-shadow:0 1px 0 var(--oro),0 -1px 0 rgba(211,167,77,.5)}
 .nafuda{position:relative;align-self:start;display:flex;align-items:center;width:clamp(66px,5.4vw,82px);min-height:330px;margin-top:-41px;padding:40px 0 24px;writing-mode:vertical-rl;transform-origin:50% 0;
-  background:repeating-linear-gradient(90deg,rgba(120,72,20,.13) 0 1px,transparent 1px 5px,rgba(120,72,20,.09) 5px 7px,transparent 7px 12px),linear-gradient(96deg,#e2bf8a,#cfa468 60%,#d9b378);
-  box-shadow:inset 0 0 0 1px rgba(90,50,10,.35),inset 3px 0 0 rgba(255,240,210,.35),5px 9px 16px -4px rgba(20,12,4,.4)}
+  background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/448px;box-shadow:inset 0 0 0 1px #070503,inset 0 0 0 4px rgba(18,13,7,0),0 0 0 1px var(--oro),5px 10px 18px -4px #000}
 .nafuda::before{content:"";position:absolute;top:15px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8d7350,#1d1510 70%)}
 .nafuda h3{width:100%;text-align:left;font:400 clamp(25px,2vw,30px)/clamp(66px,5.4vw,82px) var(--titoli);letter-spacing:.01em;color:#1d130a;white-space:nowrap}
 .persona__in .label{margin-bottom:10px}
@@ -636,14 +701,21 @@ html.no-scroll{overflow:hidden}
 
 /* ---------- Via Marziale ---------- */
 .capo{display:flex;align-items:center;gap:20px}
-.capo .ja{font-size:clamp(46px,4.6vw,74px);line-height:1;color:var(--shu)}
-.sumi .capo .ja{color:var(--oro)}
-.trio{display:grid;gap:0 clamp(28px,4vw,70px)}
-.trio > *{display:flex;align-items:baseline;gap:18px;padding:22px 0;border-top:2px solid var(--ink);font-family:var(--titoli);font-size:clamp(23px,2vw,31px);line-height:1.18}
+.capo .ja{font-size:clamp(46px,4.6vw,74px);line-height:1;color:var(--segno)}
+/* tre frasi su una lastra in foglia d'oro */
+.trio{position:relative;display:grid;padding:clamp(12px,1.5vw,24px) clamp(22px,2.8vw,46px);box-shadow:inset 0 0 0 7px var(--foglio,transparent)}
+.trio::before{content:"";position:absolute;inset:9px;border:1px solid var(--nero);opacity:.6;pointer-events:none}
+.trio > *{display:flex;align-items:baseline;gap:18px;padding:24px 0;font-family:var(--titoli);font-size:clamp(23px,2vw,31px);line-height:1.18}
+.trio > * + *{border-top:2px solid var(--nero)}
 .trio > *::before{content:attr(data-n);flex:none;font:1em/1 var(--pennello);color:var(--accent)}
-.trio small{display:block;margin-top:6px;font:400 16px/1.5 var(--testo);color:var(--ink-2)}
-@media (min-width:800px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.is-motion.is-live .trio > [data-rv]{border-image:linear-gradient(90deg,var(--ink) var(--riga,0%),transparent 0) 1}
+.trio small{display:block;margin-top:6px;font:500 16px/1.5 var(--testo);color:var(--ink-2)}
+.is-motion.is-live .trio > [data-rv] + *{border-image:linear-gradient(90deg,var(--nero) var(--riga,0%),transparent 0) 1}
+@media (min-width:800px){
+  .trio{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.6vw,44px)}
+  .trio > *{padding-block:clamp(26px,2.6vw,42px)}
+  .trio > * + *{border-top:0;border-left:2px solid var(--nero);padding-left:clamp(20px,2.6vw,44px)}
+  .is-motion.is-live .trio > [data-rv] + *{border-image:linear-gradient(180deg,var(--nero) var(--riga,0%),transparent 0) 1}
+}
 .is-motion.is-live .trio > .in{--riga:100%;transition:--riga .8s var(--kime) var(--d,0ms),opacity .6s var(--ma) var(--d,0ms),translate .8s var(--ma) var(--d,0ms)}
 @property --riga{syntax:"<percentage>";inherits:false;initial-value:0%}
 .brano{font-family:var(--lettura);font-weight:500;font-size:clamp(19px,1.62vw,25px);line-height:1.62;text-wrap:pretty}
@@ -654,24 +726,37 @@ html.no-scroll{overflow:hidden}
 .corso .ph{margin-bottom:18px}
 .corso .label{margin-bottom:4px}
 .corso .txt{margin-top:8px}
-/* le sette virtù come strisce di carta appese */
-.virtu{display:grid;gap:1px;background:var(--line);border-block:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr))}
+/* le sette virtù su una scacchiera (ichimatsu): una casella di lacca, una in foglia d'oro */
+.virtu{display:grid;border:8px solid #070503;box-shadow:0 0 0 1px var(--oro);grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:900px){.virtu{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.virtu > *{position:relative;padding:clamp(22px,2.4vw,40px) clamp(16px,2vw,34px) clamp(24px,2.6vw,42px);background:var(--washi) var(--carta) 0 0/480px;isolation:isolate;overflow:hidden;transition:color .3s}
-.virtu > *::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--shu);clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%);transition:clip-path .55s var(--kime)}
+.virtu > *{position:relative;padding:clamp(24px,2.5vw,42px) clamp(16px,2vw,34px) clamp(26px,2.7vw,44px);background:var(--lacca);isolation:isolate;overflow:hidden;transition:color .3s}
+.virtu > *::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/448px;clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%);transition:clip-path .55s var(--kime)}
 .virtu img{height:clamp(120px,13vw,200px);width:auto;margin-bottom:22px;transition:filter .3s}
 .virtu .label{transition:color .3s}
 .virtu .h3{margin:2px 0 10px;font-size:clamp(26px,2.4vw,36px)}
 .virtu p:not(.label){font-size:16px;line-height:1.6;color:var(--ink-2);transition:color .3s}
-@media (hover:hover){
-  .virtu > :hover{color:#fff}
-  .virtu > :hover::before{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%)}
-  .virtu > :hover :is(.label,p:not(.label)){color:#fff}
-  .virtu > :hover img{filter:invert(1)}
+@media (max-width:899px){
+  .virtu > :is(:nth-child(4n+2),:nth-child(4n+3)){--ink:#120d07;--ink-2:#2a1e0a;--accent:#3a2407;background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/336px;color:var(--ink)}
+  .virtu > :is(:nth-child(4n+2),:nth-child(4n+3)) img{filter:brightness(.08)}
 }
-.virtu__via{display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:var(--shu)!important;color:#fff}
-.virtu__via .ja{writing-mode:vertical-rl;font-size:clamp(60px,6.4vw,102px);line-height:1}
-.virtu__via .label{color:#fff}
+@media (min-width:900px){
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)){--ink:#120d07;--ink-2:#2a1e0a;--accent:#3a2407;background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/448px;color:var(--ink)}
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)) img{filter:brightness(.08)}
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7))::before{background:var(--lacca)}
+}
+@media (hover:hover) and (min-width:900px){
+  .virtu > :hover::before{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%)}
+  .virtu > :is(:nth-child(1),:nth-child(3),:nth-child(6)):hover{color:#120d07}
+  .virtu > :is(:nth-child(1),:nth-child(3),:nth-child(6)):hover :is(.label,p:not(.label)){color:#2a1e0a}
+  .virtu > :is(:nth-child(1),:nth-child(3),:nth-child(6)):hover img{filter:brightness(.08)}
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)):hover{color:#f2e8d3}
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)):hover p:not(.label){color:#cfc2a6}
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)):hover .label{color:#dcb462}
+  .virtu > :is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)):hover img{filter:none}
+}
+.virtu__via{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.virtu__via::before{display:none}
+.virtu__via .ja{writing-mode:vertical-rl;font-size:clamp(60px,6.4vw,102px);line-height:1;color:var(--oro)}
 .is-motion.is-live .virtu > [data-rv]{translate:none;opacity:1}
 .is-motion.is-live .virtu > [data-rv] > *{opacity:0;translate:0 20px}
 .is-motion.is-live .virtu > [data-rv].in > *{opacity:1;translate:0 0;transition:opacity .6s var(--d,0ms),translate .8s var(--ma) var(--d,0ms),color .3s,filter .3s}
@@ -689,14 +774,15 @@ html.no-scroll{overflow:hidden}
 @media (max-width:560px){.righe--date li{grid-template-columns:minmax(0,1fr)}}
 /* il paravento di Fūjin e Raijin: quattro ante vere che si aprono */
 .schermo{--ap:1;--ang:calc((1 - var(--ap))*52deg);display:flex;perspective:2400px;perspective-origin:50% 35%}
-.schermo i{position:relative;flex:1 1 0;aspect-ratio:350/622;background:url(../assets/img/fujin-raijin.webp) calc(var(--n)*33.3333%) 0/400% 100%;box-shadow:inset 0 0 0 1px rgba(60,30,0,.5);transform:translateX(calc((var(--n) - 1.5)*(cos(var(--ang)) - 1)*100%)) rotateY(calc(var(--ang)*var(--v)))}
+.schermo i{position:relative;flex:1 1 0;aspect-ratio:350/622;background:url(../assets/img/fujin-raijin.webp) calc(var(--n)*33.3333%) 0/400% 100%;box-shadow:inset 0 7px 0 #0a0704,inset 0 -7px 0 #0a0704,inset 0 0 0 1px rgba(60,30,0,.6),0 -1px 0 var(--oro),0 1px 0 var(--oro);transform:translateX(calc((var(--n) - 1.5)*(cos(var(--ang)) - 1)*100%)) rotateY(calc(var(--ang)*var(--v)))}
 @media (max-width:500px){.schermo i{background-image:url(../assets/img/fujin-raijin-800.webp)}}
 .schermo i::after{content:"";position:absolute;inset:0;background:linear-gradient(calc(90deg*var(--v)),rgba(20,10,0,.7),rgba(20,10,0,.05));opacity:calc(1 - var(--ap))}
 .didascalia{margin-top:18px;font-size:15px;color:var(--ink-2)}
 .credito{display:flex;align-items:center;gap:18px;font-size:15px;line-height:1.4;color:var(--ink-2)}
-.credito img{width:84px;height:84px;object-fit:cover}
+.credito img{width:88px;height:88px;object-fit:cover;border:4px solid var(--oro)}
 .credito b{display:block;font:400 21px/1.3 var(--titoli);color:var(--ink)}
-.kokoro{width:100%;max-width:1180px;margin-inline:auto}
+/* la calligrafia in inchiostro su una lastra in foglia d'oro */
+.kokoro{width:100%;max-width:1320px;margin-inline:auto;padding:clamp(26px,4.4vw,72px) clamp(20px,5.4vw,92px);background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/448px;outline:1px solid rgba(18,13,7,.7);outline-offset:-11px}
 .is-motion.is-live [data-rv="destra"]{clip-path:inset(0 0 0 100%)}
 .is-motion.is-live [data-rv="destra"].in{clip-path:inset(0 0 0 0);transition:clip-path 1.9s cubic-bezier(.5,0,.25,1)}
 .terna{display:grid;gap:clamp(12px,1.4vw,22px)}
@@ -712,10 +798,12 @@ html.no-scroll{overflow:hidden}
 [data-fold-toggle] .ico{rotate:90deg}
 [data-fold-toggle]:hover .ico{translate:0 4px}
 [data-fold-toggle][aria-expanded="true"] .ico{rotate:-90deg}
-.soffio{position:relative;display:grid;place-items:center;width:min(100%,520px);aspect-ratio:1;margin-inline:auto;color:var(--shu)}
+.soffio{position:relative;display:grid;place-items:center;width:min(100%,520px);aspect-ratio:1;margin-inline:auto;color:var(--oro)}
+.soffio::before{content:"";position:absolute;inset:19%;border-radius:50%;background:var(--riflesso) 50% 0/180% 100%,var(--foglia) 0 0/336px}
 .soffio .enso{position:absolute;inset:8%;width:84%;height:84%;--D:2.6s;--T0:.2s;overflow:visible}
-.soffio span{max-width:9em;text-align:center;font-family:var(--titoli);font-size:clamp(20px,1.9vw,28px);line-height:1.25;color:var(--ink)}
-.is-motion.is-live .soffio .enso{animation:soffio 9s ease-in-out infinite}
+.soffio span{position:relative;max-width:9em;text-align:center;font-family:var(--titoli);font-size:clamp(20px,1.9vw,28px);line-height:1.25;color:var(--nero)}
+.is-motion.is-live .soffio :is(.enso){animation:soffio 9s ease-in-out infinite}
+.is-motion.is-live .soffio::before{animation:soffio 9s ease-in-out infinite}
 @keyframes soffio{0%,100%{scale:.86}42%,54%{scale:1.1}}
 .is-motion.is-live .soffio:not(.in) .enso__b{animation:none;stroke-dashoffset:1}
 .is-motion.is-live .soffio:not(.in) .enso__blot{opacity:0;animation:none}
@@ -726,10 +814,10 @@ html.no-scroll{overflow:hidden}
 .shinka__t .label{margin-bottom:12px}
 .shinka__t .txt{margin-top:16px;max-width:52ch;font-size:18px}
 @media (min-width:900px){.shinka{grid-template-columns:repeat(12,minmax(0,1fr))}.shinka > :nth-child(1){grid-column:1/-1}.shinka > :nth-child(2){grid-column:span 8}.shinka > :nth-child(3){grid-column:span 4;aspect-ratio:auto}.shinka > :nth-child(3) > img{position:absolute;inset:0}}
-/* la cronologia: un tratto di vermiglio scende con la lettura */
+/* la cronologia: un tratto d'oro scende con la lettura */
 .anni{position:relative;padding-left:clamp(26px,3vw,48px)}
 .anni::before,.anni::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
-.anni::after{left:-2px;width:5px;background:var(--shu);transform-origin:50% 0;scale:1 var(--f,1);border-radius:0 0 3px 3px}
+.anni::after{left:-2px;width:5px;background:linear-gradient(90deg,#a9792c,#f6e6b4 50%,#b88434);transform-origin:50% 0;scale:1 var(--f,1);border-radius:0 0 3px 3px}
 .anno{display:grid;gap:10px clamp(24px,4vw,70px);padding-block:clamp(26px,3vw,48px)}
 .anno + .anno{border-top:1px solid var(--line)}
 .anno__n{font-family:var(--titoli);font-size:clamp(56px,7vw,112px);line-height:.9;letter-spacing:-.03em}
@@ -745,21 +833,23 @@ html.no-scroll{overflow:hidden}
 @media (max-width:699px){.r219{aspect-ratio:3/2}}
 
 /* ---------- Galleria ---------- */
-.filtri{position:sticky;top:0;transition:top .35s var(--kime);z-index:6;display:flex;gap:6px;margin:0 calc(var(--pad)*-1) clamp(24px,3vw,44px);padding:14px var(--pad);overflow-x:auto;scrollbar-width:none;background:var(--washi) var(--carta) 0 0/480px}
+.filtri{position:sticky;top:0;transition:top .35s var(--kime);z-index:6;display:flex;gap:6px;margin:0 calc(var(--pad)*-1) clamp(24px,3vw,44px);padding:14px var(--pad);overflow-x:auto;scrollbar-width:none;box-shadow:0 -1px 0 #070503,0 5px 0 #070503,0 6px 0 var(--oro)}
 .knk:has(.nav.is-solid:not(.is-hidden)) .filtri{top:var(--nav)}
 .filtri::-webkit-scrollbar{display:none}
 .chip{position:relative;flex:none;min-height:48px;padding:0 20px;font-size:16px;font-weight:500;isolation:isolate;transition:color .25s}
-.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sumi);clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%);transition:clip-path .45s var(--kime)}
-.chip.is-on{color:#fff}
+.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lacca);clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%);transition:clip-path .45s var(--kime)}
+.chip.is-on{color:var(--luce)}
 .chip.is-on::before{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%)}
-.chip:not(.is-on):hover{color:var(--accent)}
+.chip:not(.is-on):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .masonry{columns:2;column-gap:clamp(8px,1vw,16px)}
 @media (min-width:800px){.masonry{columns:3}}
 @media (min-width:1300px){.masonry{columns:4}}
-.shot{position:relative;display:block;width:100%;margin-bottom:clamp(8px,1vw,16px);break-inside:avoid;overflow:hidden;background:#d9d1c1}
+.shot{position:relative;display:block;width:100%;margin-bottom:clamp(8px,1vw,16px);break-inside:avoid;overflow:hidden;background:#221b10;--orlo:4px}
 .shot[hidden]{display:none}
 .shot img{width:100%;transition:scale .8s var(--kime)}
-.shot span{position:absolute;left:0;bottom:0;max-width:92%;padding:9px 14px 10px;background:var(--washi);color:var(--sumi);font-size:15px;font-weight:500;line-height:1.3;text-align:left;translate:0 101%;transition:translate .45s var(--kime)}
+.shot span{position:absolute;left:4px;bottom:4px;z-index:1;max-width:92%;padding:9px 14px 10px;background:var(--lacca);color:var(--luce);font-size:15px;font-weight:500;line-height:1.3;text-align:left;translate:0 calc(100% + 6px);transition:translate .45s var(--kime)}
+.shot{transition:--giro 1.1s var(--ma)}
+.shot:hover{--giro:478deg}
 .shot:focus-visible{outline-offset:-5px}
 @media (hover:hover){.shot:hover img{scale:1.05}.shot:hover span{translate:0 0}}
 .shot:focus-visible span{translate:0 0}
@@ -767,15 +857,15 @@ html.no-scroll{overflow:hidden}
 .is-motion .masonry.b .shot:not([hidden]){animation:entraB .5s var(--ma)}
 @keyframes entraA{from{opacity:0}}
 @keyframes entraB{from{opacity:0}}
-.lightbox{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:clamp(14px,3vw,40px);padding-bottom:18px;background:rgba(18,15,12,.96);color:#f1ece0;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.lightbox{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:clamp(14px,3vw,40px);padding-bottom:18px;background:rgba(9,7,4,.97);color:var(--avorio);visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
 .lightbox.is-open{visibility:visible;opacity:1;transition:opacity .25s}
-.lightbox > img{min-height:0;max-width:100%;max-height:100%;margin:auto;object-fit:contain;border:clamp(6px,1vw,14px) solid var(--washi);background:var(--washi)}
+.lightbox > img{min-height:0;max-width:100%;max-height:100%;margin:auto;object-fit:contain;border:clamp(7px,1vw,14px) solid var(--oro);border-image:var(--foglia) 112 round;background:#221b10}
 .lightbox.is-open > img{animation:stampa .5s var(--kime)}
 @keyframes stampa{from{clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%)}to{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%)}}
 .lightbox__bar{display:flex;align-items:center;justify-content:center;gap:18px;font-size:15px}
 .lightbox__bar span{min-width:min(46vw,420px);text-align:center}
-.iconbtn{display:grid;place-items:center;flex:none;width:52px;height:52px;background:var(--shu)!important;color:#fff!important}
-.iconbtn:hover{background:#fff!important;color:var(--sumi)!important}
+.iconbtn{display:grid;place-items:center;flex:none;width:52px;height:52px;background:var(--oro)!important;color:var(--nero)!important}
+.iconbtn:hover{background:var(--luce)!important}
 .lightbox__x{position:absolute;right:clamp(10px,2vw,24px);top:clamp(10px,2vw,24px);z-index:2}
 
 /* ---------- Contatti ---------- */
@@ -785,19 +875,19 @@ html.no-scroll{overflow:hidden}
 .info > div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:17px 0;border-top:1px solid var(--line)}
 .info dt{padding-top:4px;font-size:15px;font-weight:700;color:var(--accent)}
 .info dd{font-family:var(--titoli);font-size:clamp(20px,1.6vw,25px);line-height:1.3;overflow-wrap:anywhere}
-.info dd small{display:block;margin-top:4px;font:400 16px/1.55 var(--testo);color:var(--ink-2)}
-.info dd a{display:inline-block;padding-block:10px;margin-block:-10px;text-decoration:underline;text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:6px;transition:color .2s}
+.info dd small{display:block;margin-top:4px;font:500 16px/1.55 var(--testo);color:var(--ink-2)}
+.info dd a{display:inline-block;padding-block:10px;margin-block:-10px;text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:6px;transition:color .2s}
 .info dd a:hover{color:var(--accent)}
-.form{position:relative;display:grid;gap:22px;padding:clamp(28px,3.4vw,56px) clamp(20px,3.2vw,52px);background:#fffdf8;border-top:9px solid #1b1612;box-shadow:0 22px 50px -18px rgba(60,40,10,.35)}
+.form{position:relative;display:grid;gap:22px;padding:clamp(44px,4.6vw,76px) clamp(28px,4vw,66px);box-shadow:inset 0 0 0 10px #0a0704,inset 0 0 0 11px #e3bf6f,0 0 0 1px var(--oro)}
 .form .h3{font-size:clamp(30px,2.8vw,42px)}
 .field{display:grid;gap:8px}
 .field label{font-size:15px;font-weight:700}
-.field :is(input,select,textarea){width:100%;min-height:54px;padding:12px 14px;border:1px solid #8d8374;border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.5 var(--testo);transition:border-color .2s,box-shadow .2s}
-.field select{appearance:none;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23c4301a' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") calc(100% - 16px) 50% no-repeat}
+.field :is(input,select,textarea){width:100%;min-height:54px;padding:12px 14px;border:1px solid #070503;border-radius:0;background:#14100a;color:var(--avorio);font:500 17px/1.5 var(--testo);transition:border-color .2s,box-shadow .2s}
+.field select{appearance:none;padding-right:46px;background:#14100a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23d3a74d' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") calc(100% - 16px) 50% no-repeat}
 .field textarea{resize:vertical;min-height:130px}
-.field :is(input,select,textarea):focus{outline:0;border-color:var(--shu);box-shadow:inset 0 -3px 0 var(--shu)}
+.field :is(input,select,textarea):focus{outline:3px solid #120d07;outline-offset:2px;border-color:var(--luce);box-shadow:inset 0 0 0 2px var(--luce)}
 .form .btn{justify-self:start}
-.form__ok{padding:14px 16px;background:var(--washi-2);font-size:16px;line-height:1.5}
+.form__ok{padding:14px 16px;background:var(--lacca);color:var(--avorio);font-size:16px;line-height:1.5}
 .mappa{display:grid;justify-items:center;gap:22px;text-align:center}
 .mappa .h2{font-size:clamp(28px,3.2vw,48px)}
 
@@ -805,14 +895,14 @@ html.no-scroll{overflow:hidden}
 
 /* ---------- piede ---------- */
 .foot{position:relative;padding-block:clamp(70px,7vw,110px) 34px}
-.foot::before{inset:14px 0 auto;height:10px;background:url(../assets/ui/hishinui-shu.svg) 50% 50%/20px 10px repeat-x;opacity:1}
+.foot::before{inset:14px 0 auto;height:10px;background:url(../assets/ui/hishinui-oro.svg) 50% 50%/20px 10px repeat-x;opacity:1}
 .foot__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:44px}
 .foot__brand{display:flex;flex-direction:column;gap:18px}
 .foot__brand img{width:132px;height:132px}
 .foot h2{margin-bottom:10px;font-family:var(--titoli);font-size:20px;color:var(--oro)}
 .foot li{color:var(--ink-2)}
 .foot li a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}
-.foot li a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:5px}
+.foot li a:hover{color:var(--luce);text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:5px}
 .foot__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:54px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3)}
 @media (max-width:980px){.foot__grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot__grid{gap:32px 20px}.foot__grid > :is(:first-child,:last-child){grid-column:1/-1}}
@@ -829,12 +919,21 @@ html.no-scroll{overflow:hidden}
 .is-motion.is-live [data-rv="fude"].in{clip-path:inset(0 -10% -10% -10%);transition:clip-path 1.1s cubic-bezier(.5,0,.2,1) var(--d,0ms)}
 /* il taglio: una fenditura diagonale si apre sulla foto */
 .is-motion.is-live [data-rv="cut"]{clip-path:polygon(110% -10%,110% -10%,-10% 110%,-10% 110%)}
-.is-motion.is-live [data-rv="cut"].in{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%);transition:clip-path 1s var(--kime) var(--d,0ms)}
-.is-motion.is-live [data-rv="cut"]::before{content:"";position:absolute;inset:0;z-index:3;background:#fff;pointer-events:none}
-.is-motion.is-live [data-rv="cut"].in::before{opacity:0;transition:opacity .5s calc(var(--d,0ms) + .42s)}
+.is-motion.is-live [data-rv="cut"].in{clip-path:polygon(50% -70%,170% 50%,50% 170%,-70% 50%);transition:clip-path 1s var(--kime) var(--d,0ms),--giro 2.1s var(--ma) calc(var(--d,0ms) + .25s)}
+/* prima si vede la foglia d'oro, poi si scioglie nella foto */
+.is-motion.is-live [data-rv="cut"]::before{content:"";position:absolute;inset:0;z-index:1;background:var(--riflesso),var(--foglia) 0 0/336px;pointer-events:none}
+.is-motion.is-live .oro [data-rv="cut"]::before{background:#0a0704}
+.is-motion.is-live [data-rv="cut"].in::before{opacity:0;transition:opacity .75s calc(var(--d,0ms) + .5s)}
+/* la luce gira attorno all'orlo d'oro */
+.is-motion.is-live .ph[data-rv]{--giro:-150deg}
+.is-motion.is-live .ph[data-rv].in{--giro:118deg}
+@media (hover:hover){.evento .ph{transition:--giro 1.2s var(--ma)}.is-motion .evento:hover .ph.ph{--giro:478deg;transition:--giro 1.2s var(--ma)}}
+/* la luce attraversa le superfici in foglia d'oro quando entrano in vista: lo script aggiunge .lume */
+.is-motion.is-live :is(.sec.oro,.fascia,.invito,.trio){--lx:100%}
+.is-motion.is-live :is(.sec.oro,.fascia,.invito,.trio).lume{--lx:36%;transition:--lx 2.6s cubic-bezier(.25,.5,.2,1)}
 /* le porte: la foto si apre dal centro */
 .is-motion.is-live [data-rv="shoji"]{clip-path:inset(0 50% 0 50%)}
-.is-motion.is-live [data-rv="shoji"].in{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--kime) var(--d,0ms)}
+.is-motion.is-live [data-rv="shoji"].in{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--kime) var(--d,0ms),--giro 2.1s var(--ma) calc(var(--d,0ms) + .25s)}
 /* il rotolo */
 .is-motion.is-live [data-rv="roll"] .kake__in{clip-path:inset(0 0 100% 0)}
 .is-motion.is-live [data-rv="roll"] .kake__asta{top:0}

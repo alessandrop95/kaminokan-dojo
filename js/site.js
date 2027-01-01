@@ -33,7 +33,8 @@
 
   /* ---------- scorrimento ----------
      Un solo ciclo legge le posizioni e aggiorna le variabili CSS:
-     --prog barra in alto · --py parallasse · --p porte · --ap paravento · --f cronologia · --v fascia */
+     --prog barra in alto · --py parallasse · --p porte · --mx luce sul sole
+     --ap paravento · --f cronologia · --v fascia · --k nuvole d'oro */
   const nav = $('.nav');
   const barra = $('.progress');
   const parallasse = calmo ? [] : $$('[data-px]');
@@ -41,6 +42,7 @@
   const morbidi = [];
   let daMostrare = calmo ? [] : $$('[data-rv]'); // con il movimento ridotto è tutto visibile da subito
   let daPreparare = calmo ? [] : $$('[data-rv], .stage').filter((el) => foto(el).length);
+  let daIlluminare = calmo ? [] : $$('.sec.oro, .fascia, .invito, .trio');
   let ultimaY = window.scrollY;
   let ultimoT = 0;
   let raf = 0;
@@ -55,9 +57,101 @@
   misuraPorte();
   quando(window, 'resize', misuraPorte);
   segui(porte, '--p', (r, vh) => limita(-r.top / Math.max(1, r.height - vh), 0, 1));
+  // con il mouse, la luce sul sole d'oro si sposta insieme al puntatore
+  let puntatore = 0;
+  if (porte && window.matchMedia('(hover: hover)').matches) {
+    segui(porte, '--mx', () => puntatore);
+    quando(window, 'pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || window.scrollY > window.innerHeight) return;
+      puntatore = e.clientX / window.innerWidth - 0.5;
+      chiedi();
+    }, { passive: true });
+  }
+  $$('.kasumi').forEach((el) => segui(el, '--k', (r, vh) => limita((vh - r.top) / (vh * 1.15), 0, 1)));
   $$('[data-paravento]').forEach((el) => segui(el, '--ap', (r, vh) => limita((vh * 0.96 - r.top) / (vh * 0.6), 0, 1)));
   $$('.anni').forEach((el) => segui(el, '--f', (r, vh) => limita((vh * 0.62 - r.top) / r.height, 0, 1)));
   $$('.fascia').forEach((el) => segui(el, '--v', (r, vh) => limita((vh - r.top) / (vh + r.height), 0, 1)));
+
+  /* ---------- scaglie di foglia d'oro ----------
+     Si alzano quando il drago è dipinto e si staccano dal bordo delle porte mentre si aprono;
+     cadono, luccicano girando su sé stesse e finiscono lì: a pagina ferma non si disegna nulla. */
+  const fronte = calmo ? null : $('.gate__fronte');
+  const scaglie = [];
+  let tela = null;
+  let pittura = 0;
+  let ultimaP = null;
+  const MAX = window.innerWidth < 700 ? 46 : 90;
+  function semina(x, y, quante, spinta) {
+    if (!tela) return;
+    for (let i = 0; i < quante && scaglie.length < MAX; i += 1) {
+      const lato = Math.random() < 0.72 ? 1 + Math.random() * 1.8 : 3 + Math.random() * 3.4;
+      scaglie.push({
+        x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 30, lato,
+        vx: spinta * (0.3 + Math.random()) + (Math.random() - 0.5) * 16, vy: 8 + Math.random() * 20 + lato * 5,
+        a: Math.random() * 6.3, va: (Math.random() - 0.5) * 2.4, b: Math.random() * 6.3, vb: 1.4 + Math.random() * 3.4,
+        vita: 0, durata: 3.4 + Math.random() * 4.2, onda: Math.random() * 6.3,
+      });
+    }
+    if (!pittura) { ultimaPittura = performance.now(); pittura = requestAnimationFrame(dipingiScaglie); }
+  }
+  let ultimaPittura = 0;
+  function dipingiScaglie(t) {
+    pittura = 0;
+    const g = tela.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const L = fronte.clientWidth;
+    const H = fronte.clientHeight;
+    if (tela.width !== Math.round(L * dpr) || tela.height !== Math.round(H * dpr)) { tela.width = Math.round(L * dpr); tela.height = Math.round(H * dpr); }
+    const s = Math.min(0.05, (t - ultimaPittura) / 1000);
+    ultimaPittura = t;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, tela.width, tela.height);
+    for (let i = scaglie.length - 1; i >= 0; i -= 1) {
+      const f = scaglie[i];
+      f.vita += s;
+      f.vx *= 1 - 1.5 * s;
+      f.x += (f.vx + Math.sin(f.onda + f.vita * 1.7) * 11) * s;
+      f.y += f.vy * s;
+      f.a += f.va * s;
+      f.b += f.vb * s;
+      if (f.vita > f.durata || f.y > H + 10) { scaglie.splice(i, 1); continue; }
+      const luce = Math.cos(f.b);
+      g.globalAlpha = Math.min(1, f.vita * 3, (f.durata - f.vita) * 1.2);
+      g.fillStyle = luce > 0.86 ? '#fff4cf' : luce > 0.3 ? '#e3bb62' : luce > -0.4 ? '#c08f36' : '#8c6220';
+      g.setTransform(Math.cos(f.a) * dpr, Math.sin(f.a) * dpr, -Math.sin(f.a) * dpr, Math.cos(f.a) * dpr, f.x * dpr, f.y * dpr);
+      g.fillRect(-f.lato / 2, -f.lato * Math.max(0.16, Math.abs(luce)) / 2, f.lato, f.lato * Math.max(0.16, Math.abs(luce)));
+    }
+    if (scaglie.length && !document.hidden) pittura = requestAnimationFrame(dipingiScaglie); else { scaglie.length = 0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); }
+  }
+  // lo scorrimento apre le porte: le scaglie cadono dal bordo che si muove
+  function scuoti(p) {
+    const mossa = ultimaP === null ? 0 : p - ultimaP;
+    ultimaP = p;
+    if (!tela || Math.abs(mossa) < 0.0015 || !porte.classList.contains('gate--viva')) return;
+    const a = limita((p - 0.04) / 0.5, 0, 1);
+    const aperta = a * a * (3 - 2 * a);
+    if (aperta <= 0 || aperta >= 0.99) return;
+    const L = fronte.clientWidth;
+    const H = fronte.clientHeight;
+    const quante = Math.min(3, 1 + Math.abs(mossa) * 60);
+    const verso = Math.sign(mossa) * 46;
+    if (L > 860) {
+      semina(L * (0.5 - aperta * 0.5), Math.random() * H * 0.8, quante, -verso);
+      semina(L * (0.5 + aperta * 0.5), Math.random() * H * 0.8, quante, verso);
+    } else semina(L * (1 - aperta), Math.random() * H * 0.8, quante, -verso);
+  }
+  if (fronte) {
+    tela = document.createElement('canvas');
+    tela.className = 'scaglie';
+    tela.setAttribute('aria-hidden', 'true');
+    $('.gate__porta--r', fronte).after(tela);
+    const soffio = setTimeout(() => {
+      const sole = $$('.gate__sole', fronte).map((el) => el.getBoundingClientRect()).find((q) => q.width && q.right > 0);
+      if (!sole || window.scrollY > 60) return;
+      for (let i = 0; i < 26; i += 1) semina(sole.left + Math.random() * sole.width, sole.top + Math.random() * sole.height * 0.7, 1, (Math.random() - 0.5) * 60);
+    }, 1900);
+    fine.signal.addEventListener('abort', () => { clearTimeout(soffio); cancelAnimationFrame(pittura); });
+  }
 
   function ciclo(t) {
     raf = 0;
@@ -78,6 +172,11 @@
       mostra(el);
       return false;
     });
+    daIlluminare = daIlluminare.filter((el) => {
+      if (el.getBoundingClientRect().top >= vh * 0.8 && y < corsa - 4) return true;
+      el.classList.add('lume');
+      return false;
+    });
     for (const el of parallasse) {
       const r = el.parentElement.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) continue;
@@ -92,7 +191,10 @@
       m.ora = Math.abs(d) < 0.0008 ? meta : m.ora + d * passo;
       if (m.ora !== meta) ancora = true;
       m.el.style.setProperty(m.nome, m.ora.toFixed(4));
-      if (m.el === porte) porte.classList.toggle('is-aperta', m.ora > 0.3);
+      if (m.el === porte && m.nome === '--p') {
+        porte.classList.toggle('is-aperta', m.ora > 0.3);
+        scuoti(m.ora);
+      }
     }
     rotoli.forEach((segna) => segna(vh));
     if (barra) barra.style.setProperty('--prog', corsa < 8 ? 0 : Math.min(1, y / corsa).toFixed(4));
